@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Hall d'accueil du musée">
+  <defs>
+    <linearGradient id="hallWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f2e7"/>
+      <stop offset="100%" stop-color="#e7decb"/>
+    </linearGradient>
+    <linearGradient id="hallFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7cbb4"/>
+      <stop offset="100%" stop-color="#bfb094"/>
+    </linearGradient>
+    <linearGradient id="domeGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bfdbfe"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="pedestalGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d6cfc0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fond mur et sol -->
+  <rect width="1200" height="420" fill="url(#hallWall)"/>
+  <polygon points="0,420 1200,420 1200,700 0,700" fill="url(#hallFloor)"/>
+  <line x1="0" y1="420" x2="1200" y2="420" stroke="#b5a68a" stroke-width="4"/>
+
+  <!-- Lignes de perspective du sol en marbre -->
+  <g stroke="#cabca0" stroke-width="2" opacity="0.65">
+    <line x1="600" y1="420" x2="600" y2="700"/>
+    <line x1="420" y1="420" x2="180" y2="700"/>
+    <line x1="780" y1="420" x2="1020" y2="700"/>
+    <line x1="250" y1="420" x2="0" y2="570"/>
+    <line x1="950" y1="420" x2="1200" y2="570"/>
+    <line x1="0" y1="505" x2="1200" y2="505"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+  </g>
+
+  <!-- Verrière zénithale -->
+  <path d="M 220 0 Q 600 130 980 0 Z" fill="url(#domeGlass)" stroke="#94a3b8" stroke-width="4"/>
+  <g stroke="#93c5fd" stroke-width="2" opacity="0.7">
+    <line x1="370" y1="0" x2="450" y2="55"/>
+    <line x1="600" y1="0" x2="600" y2="65"/>
+    <line x1="830" y1="0" x2="750" y2="55"/>
+  </g>
+
+  <!-- Bannière centrale -->
+  <rect x="435" y="74" width="330" height="44" rx="10" fill="#1e3a8a" stroke="#c28e2d" stroke-width="3"/>
+  <text x="600" y="102" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="18" font-weight="700">2006 — HUMANITÉ — 2046</text>
+
+  <!-- Porte centrale : Salle Sport (600, 215) -->
+  <g>
+    <path d="M 525 360 L 525 220 A 75 75 0 0 1 675 220 L 675 360 Z" fill="#1e293b" stroke="#c28e2d" stroke-width="6"/>
+    <path d="M 540 360 L 540 225 A 60 60 0 0 1 660 225 L 660 360 Z" fill="#0f766e" opacity="0.75"/>
+    <rect x="520" y="360" width="160" height="14" rx="4" fill="#a8997d"/>
+  </g>
+
+  <!-- Porte gauche : Salle Embarquement (110, 360) -->
+  <g>
+    <path d="M 45 450 L 45 315 A 65 65 0 0 1 175 315 L 175 450 Z" fill="#1e293b" stroke="#c28e2d" stroke-width="6"/>
+    <path d="M 58 450 L 58 320 A 52 52 0 0 1 162 320 L 162 450 Z" fill="#1d4ed8" opacity="0.75"/>
+  </g>
+
+  <!-- Porte droite : Salle Automobile (1090, 360) -->
+  <g>
+    <path d="M 1025 450 L 1025 315 A 65 65 0 0 1 1155 315 L 1155 450 Z" fill="#1e293b" stroke="#c28e2d" stroke-width="6"/>
+    <path d="M 1038 450 L 1038 320 A 52 52 0 0 1 1142 320 L 1142 450 Z" fill="#b91c1c" opacity="0.78"/>
+  </g>
+
+  <!-- Objet 1 : Capsule Temporelle (285, 435) -->
+  <g transform="translate(285, 435)">
+    <rect x="-42" y="25" width="84" height="75" rx="6" fill="url(#pedestalGrad)" stroke="#b5a68a" stroke-width="2"/>
+    <ellipse cx="0" cy="-12" rx="26" ry="34" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3" opacity="0.88"/>
+    <rect x="-28" y="16" width="56" height="12" rx="4" fill="#334155"/>
+    <path d="M -10 -24 L 10 -24 L 0 -10 L 10 4 L -10 4 L 0 -10 Z" fill="#f59e0b"/>
+  </g>
+
+  <!-- Objet 2 : Traducteur de Miaulements (450, 495) -->
+  <g transform="translate(450, 495)">
+    <rect x="-42" y="25" width="84" height="75" rx="6" fill="url(#pedestalGrad)" stroke="#b5a68a" stroke-width="2"/>
+    <circle cx="0" cy="-10" r="24" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+    <polygon points="-22,-22 -14,-44 -2,-28" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+    <polygon points="22,-22 14,-44 2,-28" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+    <circle cx="-8" cy="-12" r="3" fill="#1e293b"/>
+    <circle cx="8" cy="-12" r="3" fill="#1e293b"/>
+    <path d="M -18 -46 Q 0 -62 18 -46" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Objet 3 : Horloge Solaire Open-Source (600, 430) -->
+  <g transform="translate(600, 430)">
+    <rect x="-44" y="25" width="88" height="75" rx="6" fill="url(#pedestalGrad)" stroke="#b5a68a" stroke-width="2"/>
+    <circle cx="0" cy="-14" r="30" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/>
+    <line x1="0" y1="-14" x2="0" y2="-34" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="-14" x2="16" y2="-6" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="-14" r="4" fill="#ca8a04"/>
+  </g>
+
+  <!-- Objet 4 : Compas d'Accessibilité (750, 495) -->
+  <g transform="translate(750, 495)">
+    <rect x="-42" y="25" width="84" height="75" rx="6" fill="url(#pedestalGrad)" stroke="#b5a68a" stroke-width="2"/>
+    <circle cx="0" cy="-12" r="26" fill="#ecfeff" stroke="#0891b2" stroke-width="4"/>
+    <polygon points="0,-32 8,-12 0,8 -8,-12" fill="#06b6d4"/>
+    <circle cx="0" cy="-12" r="5" fill="#1e293b"/>
+  </g>
+
+  <!-- Objet 5 : Grimoire des Prompts Bienveillants (915, 435) -->
+  <g transform="translate(915, 435)">
+    <rect x="-42" y="25" width="84" height="75" rx="6" fill="url(#pedestalGrad)" stroke="#b5a68a" stroke-width="2"/>
+    <path d="M -32 8 Q -16 -18 0 -4 Q 16 -18 32 8 L 28 22 Q 14 4 0 16 Q -14 4 -28 22 Z" fill="#fef3c7" stroke="#7c2d12" stroke-width="3"/>
+    <line x1="0" y1="-4" x2="0" y2="16" stroke="#7c2d12" stroke-width="2"/>
+    <circle cx="0" cy="-24" r="7" fill="#fbbf24" opacity="0.85"/>
+  </g>
+</svg>
