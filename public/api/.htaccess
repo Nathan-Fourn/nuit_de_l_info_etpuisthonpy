@@ -1,0 +1,7 @@
+# Pas de listing du dossier de l'API
+Options -Indexes
+
+# bootstrap.php est inclus par les endpoints, jamais appelé directement
+<Files "bootstrap.php">
+    Require all denied
+</Files>

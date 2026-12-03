@@ -1,0 +1,2 @@
+# Dossier hors racine web : aucun accès HTTP, même si le DocumentRoot est mal configuré
+Require all denied
