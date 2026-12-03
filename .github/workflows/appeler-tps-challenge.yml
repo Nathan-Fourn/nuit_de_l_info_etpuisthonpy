@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "Et puis thonpy"
+      identity-hash: "923405db96b8187b708a20672cff8f7cb4e6b8f75314dd959d86df72303da4dc"
+      sonar-org: "nathan-fourn"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
