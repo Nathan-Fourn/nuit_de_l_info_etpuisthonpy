@@ -35,6 +35,28 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
         <nav class="header-actions" aria-label="Outils du musée" data-i18n-aria="headerActionsAria">
             <button
                 type="button"
+                id="btn-comfort"
+                class="btn btn-secondary"
+                aria-pressed="false"
+                data-i18n-aria="comfortButtonAria"
+            >
+                <span aria-hidden="true">Aa</span>
+                <span data-i18n="comfortButton">Confort</span>
+            </button>
+
+            <button
+                type="button"
+                id="btn-theme"
+                class="btn btn-secondary"
+                aria-pressed="false"
+                data-i18n-aria="themeButtonAria"
+            >
+                <span id="theme-icon" aria-hidden="true">🌙</span>
+                <span data-i18n="themeButton">Nuit</span>
+            </button>
+
+            <button
+                type="button"
                 id="btn-open-map"
                 class="btn btn-secondary"
                 aria-haspopup="dialog"
@@ -48,10 +70,10 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
                 type="button"
                 id="btn-toggle-lang"
                 class="btn btn-primary"
-                aria-label="Changer la langue en anglais"
+                aria-label="Passer l'interface en anglais"
             >
                 <span id="lang-flag" aria-hidden="true">🇫🇷</span>
-                <span id="lang-label">FR / EN</span>
+                <span id="lang-label">FR → EN</span>
             </button>
         </nav>
     </header>
@@ -63,17 +85,24 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
         <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane" data-i18n-aria="breadcrumbAria"></nav>
         <div class="room-quick-meta">
             <span id="room-counter" class="room-counter"></span>
+            <div class="global-progress-pill" title="Progression totale dans le musée">
+                <span id="global-progress-text">0 / 20</span>
+                <span class="global-progress-track" aria-hidden="true">
+                    <span id="global-progress-fill" class="global-progress-fill"></span>
+                </span>
+            </div>
         </div>
     </div>
 
     <main id="museum-stage" class="museum-stage" tabindex="-1">
         <section class="room-header" aria-labelledby="room-title">
             <div>
+                <p id="room-kicker" class="room-kicker" data-i18n="roomKicker">Exposition permanente · 2006–2046</p>
                 <h2 id="room-title" class="room-title">Hall d'accueil</h2>
                 <p id="room-description" class="room-description"></p>
             </div>
             <p class="room-hint" data-i18n="roomHint">
-                Cliquez sur un objet lumineux pour lire son cartel ou passez une porte pour changer de salle.
+                Survolez ou cliquez sur une balise dorée pour inspecter l'œuvre, ou passez une porte.
             </p>
         </section>
 
@@ -99,6 +128,7 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
                 <div class="cartel-meta-row">
                     <span id="cartel-year" class="cartel-year"></span>
                     <span id="cartel-category" class="cartel-category"></span>
+                    <span id="cartel-position" class="cartel-position"></span>
                 </div>
                 <button
                     type="button"
@@ -123,6 +153,7 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
                 <button type="button" id="btn-prev-item" class="btn btn-secondary" data-i18n="prevItem">
                     ← Objet précédent
                 </button>
+                <span class="cartel-kbd-hint" data-i18n="cartelKbdHint">Astuce : ← / → ou Échap</span>
                 <button type="button" id="btn-next-item" class="btn btn-secondary" data-i18n="nextItem">
                     Objet suivant →
                 </button>
@@ -152,8 +183,9 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
                 </button>
             </header>
             <p class="map-subtitle" data-i18n="mapSubtitle">
-                Sélectionnez une salle pour vous y téléporter immédiatement.
+                Sélectionnez une salle sur le plan ou ci-dessous pour vous y téléporter immédiatement.
             </p>
+            <div id="map-blueprint-wrap" class="map-blueprint-wrap"></div>
             <div id="museum-map-grid" class="museum-map-grid"></div>
         </div>
     </aside>
