@@ -2,19 +2,32 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../src/Database.php';
+/*
+ * Initialisation commune à tous les endpoints de l'API (inclus, jamais appelé directement).
+ */
 
-header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
+require_once __DIR__ . '/../../src/autoload.php';
+
+use App\Http\HttpException;
+use App\Http\JsonResponse;
+
+JsonResponse::sendHeaders();
+
+set_exception_handler(static function (Throwable $e): void {
+    if ($e instanceof HttpException) {
+        JsonResponse::error($e->status(), $e->getMessage());
+    }
+
+    error_log('[api] ' . $e::class . ': ' . $e->getMessage());
+    JsonResponse::error(500, 'Erreur interne du serveur');
+});
 
 function json_response(mixed $data, int $status = 200): never
 {
-    http_response_code($status);
-    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-    exit;
+    JsonResponse::send($data, $status);
 }
 
-set_exception_handler(static function (Throwable $e): void {
-    error_log('[api] ' . $e::class . ': ' . $e->getMessage());
-    json_response(['error' => 'Erreur interne du serveur'], 500);
-});
+if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+    header('Allow: GET, HEAD');
+    throw HttpException::methodNotAllowed();
+}

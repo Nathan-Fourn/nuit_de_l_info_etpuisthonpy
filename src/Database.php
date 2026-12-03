@@ -30,6 +30,20 @@ final class Database
     }
 
     /**
+     * Exécute une requête préparée et renvoie toutes les lignes.
+     *
+     * @param array<string, scalar|null> $params
+     * @return list<array<string, mixed>>
+     */
+    public static function fetchAll(string $sql, array $params = []): array
+    {
+        $stmt = self::connection()->prepare($sql);
+        $stmt->execute($params);
+
+        return $stmt->fetchAll();
+    }
+
+    /**
      * @return array{host: string, port?: int, name: string, user: string, password: string}
      */
     private static function loadConfig(): array
