@@ -1,8 +1,13 @@
 export const DEFAULT_TRANSLATIONS = {
     fr: {
+        pageTitle: "Musée des Réussites de l'Humanité (2006–2046)",
         skipToMuseum: "Aller directement à la salle du musée",
         siteTitle: "Musée des Réussites de l'Humanité",
         siteSubtitle: "Voyage temporel & curiosités du futur",
+        headerActionsAria: "Outils du musée",
+        breadcrumbAria: "Fil d'Ariane",
+        hotspotsAria: "Objets et portes de la salle",
+        doorsAria: "Portes vers les autres salles",
         mapButton: "Plan du musée",
         mapTitle: "Plan interactif du musée",
         mapSubtitle: "Sélectionnez une salle pour vous y téléporter immédiatement.",
@@ -23,9 +28,14 @@ export const DEFAULT_TRANSLATIONS = {
         loadError: "Impossible de charger les données de la salle."
     },
     en: {
+        pageTitle: "Museum of Human Achievements (2006–2046)",
         skipToMuseum: "Skip directly to the museum room",
         siteTitle: "Museum of Human Achievements",
         siteSubtitle: "Time travel & curiosities from the future",
+        headerActionsAria: "Museum tools",
+        breadcrumbAria: "Breadcrumb",
+        hotspotsAria: "Room exhibits and doors",
+        doorsAria: "Doors to other rooms",
         mapButton: "Museum map",
         mapTitle: "Interactive museum map",
         mapSubtitle: "Select any room to teleport there right away.",
@@ -98,11 +108,21 @@ export function applyDomTranslations(root, lang) {
     if (!root) {
         return;
     }
+    if (typeof root.title === "string") {
+        root.title = getTranslation("pageTitle", lang);
+    }
     const elements = root.querySelectorAll("[data-i18n]");
     for (const el of elements) {
         const key = el.getAttribute("data-i18n");
         if (key) {
             el.textContent = getTranslation(key, lang);
+        }
+    }
+    const ariaElements = root.querySelectorAll("[data-i18n-aria]");
+    for (const el of ariaElements) {
+        const key = el.getAttribute("data-i18n-aria");
+        if (key) {
+            el.setAttribute("aria-label", getTranslation(key, lang));
         }
     }
 }

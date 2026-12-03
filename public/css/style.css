@@ -345,6 +345,24 @@ body {
     background: #1e40af;
 }
 
+.hotspot--door-left {
+    transform: translate(0, -50%);
+}
+
+.hotspot--door-left:hover,
+.hotspot--door-left:focus-visible {
+    transform: translate(0, -50%) scale(1.06);
+}
+
+.hotspot--door-right {
+    transform: translate(0, -50%);
+}
+
+.hotspot--door-right:hover,
+.hotspot--door-right:focus-visible {
+    transform: translate(0, -50%) scale(1.06);
+}
+
 /* Doors bar below SVG (also great on small screens) */
 .room-doors-bar {
     display: flex;

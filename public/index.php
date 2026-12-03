@@ -32,7 +32,7 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
             </div>
         </div>
 
-        <nav class="header-actions" aria-label="Outils du musée">
+        <nav class="header-actions" aria-label="Outils du musée" data-i18n-aria="headerActionsAria">
             <button
                 type="button"
                 id="btn-open-map"
@@ -60,7 +60,7 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
     <div id="traversee-slot" class="traversee-slot" aria-live="polite"></div>
 
     <div class="breadcrumb-bar">
-        <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane"></nav>
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane" data-i18n-aria="breadcrumbAria"></nav>
         <div class="room-quick-meta">
             <span id="room-counter" class="room-counter"></span>
         </div>
@@ -79,10 +79,10 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
 
         <div class="room-viewport" id="room-viewport">
             <div id="room-svg-container" class="room-svg-container" aria-hidden="true"></div>
-            <div id="room-hotspots" class="room-hotspots" role="group" aria-label="Objets et portes de la salle"></div>
+            <div id="room-hotspots" class="room-hotspots" role="group" aria-label="Objets et portes de la salle" data-i18n-aria="hotspotsAria"></div>
         </div>
 
-        <nav class="room-doors-bar" id="room-doors-bar" aria-label="Portes vers les autres salles"></nav>
+        <nav class="room-doors-bar" id="room-doors-bar" aria-label="Portes vers les autres salles" data-i18n-aria="doorsAria"></nav>
     </main>
 
     <!-- Panneau / Modale du cartel d'un objet -->

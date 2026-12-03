@@ -169,8 +169,17 @@ export async function initMuseumApp() {
             btn.type = "button";
             btn.className = "hotspot hotspot--door";
             const pos = toPercentCoords(door.x, door.y);
-            btn.style.left = pos.left;
             btn.style.top = pos.top;
+
+            if (door.x <= 200) {
+                btn.classList.add("hotspot--door-left");
+                btn.style.left = "1.5%";
+            } else if (door.x >= 1000) {
+                btn.classList.add("hotspot--door-right");
+                btn.style.right = "1.5%";
+            } else {
+                btn.style.left = pos.left;
+            }
 
             const doorLabel = getLocalizedField(door, "label", state.lang) || door.target;
             btn.textContent = `🚪 ${doorLabel}`;
