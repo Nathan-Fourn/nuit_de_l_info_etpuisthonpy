@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Salle Sport et Innovations Decathlon">
+  <defs>
+    <linearGradient id="sportWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+    <linearGradient id="trackFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d96b4e"/>
+      <stop offset="100%" stop-color="#a63f26"/>
+    </linearGradient>
+    <linearGradient id="sportBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mur, verrière & charpente sportive -->
+  <rect width="1200" height="425" fill="url(#sportWall)"/>
+  <g stroke="#34d399" stroke-width="4" opacity="0.6">
+    <line x1="0" y1="78" x2="1200" y2="78"/>
+    <line x1="200" y1="0" x2="200" y2="78"/>
+    <line x1="600" y1="0" x2="600" y2="78"/>
+    <line x1="1000" y1="0" x2="1000" y2="78"/>
+    <line x1="200" y1="78" x2="360" y2="0"/>
+    <line x1="1000" y1="78" x2="840" y2="0"/>
+  </g>
+
+  <!-- Panneau pavillon sport -->
+  <rect x="415" y="72" width="370" height="44" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="3"/>
+  <text x="600" y="99" text-anchor="middle" fill="#ecfdf5" font-family="Georgia, serif" font-size="16" font-weight="700" letter-spacing="1">PAVILLON SPORT &amp; BIOMIMÉTISME</text>
+
+  <!-- Piste d'athlétisme en perspective -->
+  <rect x="0" y="425" width="1200" height="275" fill="url(#trackFloor)"/>
+  <g stroke="#ffffff" stroke-width="3" opacity="0.72">
+    <line x1="0" y1="472" x2="1200" y2="472"/>
+    <line x1="0" y1="538" x2="1200" y2="538"/>
+    <line x1="0" y1="615" x2="1200" y2="615"/>
+  </g>
+  <g fill="#ffffff" font-family="monospace" font-size="15" font-weight="700" opacity="0.7">
+    <text x="45" y="460">01</text>
+    <text x="45" y="526">02</text>
+    <text x="45" y="600">03</text>
+  </g>
+
+  <!-- Faisceaux -->
+  <g pointer-events="none">
+    <polygon points="260,150 215,410 305,410" fill="url(#sportBeam)"/>
+    <polygon points="600,150 550,415 650,415" fill="url(#sportBeam)"/>
+    <polygon points="940,150 895,410 985,410" fill="url(#sportBeam)"/>
+  </g>
+
+  <!-- Porte centrale : Retour au Hall (600, 215) -->
+  <g>
+    <path d="M 526 365 L 526 218 A 74 74 0 0 1 674 218 L 674 365 Z" fill="#064e3b" stroke="#10b981" stroke-width="6"/>
+    <path d="M 540 365 L 540 224 A 60 60 0 0 1 660 224 L 660 365 Z" fill="#1e3a8a" opacity="0.82"/>
+    <rect x="540" y="142" width="120" height="22" rx="6" fill="#172554"/>
+    <text x="600" y="157" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="11" font-weight="700">HALL ↑</text>
+  </g>
+
+  <!-- Porte gauche : Salle Embarquement (95, 360) -->
+  <g>
+    <rect x="34" y="272" width="122" height="153" rx="12" fill="#064e3b" stroke="#38bdf8" stroke-width="5"/>
+    <rect x="46" y="284" width="98" height="141" rx="8" fill="#0284c7" opacity="0.84"/>
+    <rect x="34" y="242" width="122" height="22" rx="6" fill="#0c4a6e"/>
+    <text x="95" y="257" text-anchor="middle" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="11" font-weight="700">← EMBARQUEMENT</text>
+  </g>
+
+  <!-- Porte droite : Salle Automobile (1105, 360) -->
+  <g>
+    <rect x="1044" y="272" width="122" height="153" rx="12" fill="#064e3b" stroke="#f87171" stroke-width="5"/>
+    <rect x="1056" y="284" width="98" height="141" rx="8" fill="#b91c1c" opacity="0.84"/>
+    <rect x="1044" y="242" width="122" height="22" rx="6" fill="#7f1d1d"/>
+    <text x="1105" y="257" text-anchor="middle" fill="#fee2e2" font-family="system-ui, sans-serif" font-size="11" font-weight="700">AUTOMOBILE →</text>
+  </g>
+
+  <!-- Objet 1 : Chaussettes RunDry Caméléon (260, 410) -->
+  <g transform="translate(260, 410)">
+    <rect x="-40" y="24" width="80" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <path d="M -18 -26 L -4 -26 L -4 -2 L 16 6 L 12 18 L -18 8 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+    <path d="M 2 -20 L 14 -20 L 14 2 L 30 8 L 26 18 L 2 10 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+  </g>
+
+  <!-- Objet 2 : Vélo Gravel Van Rysel (430, 500) -->
+  <g transform="translate(430, 500)">
+    <ellipse cx="0" cy="100" rx="52" ry="11" fill="#0f172a" opacity="0.24"/>
+    <rect x="-50" y="24" width="100" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <circle cx="-24" cy="4" r="15" fill="none" stroke="#1e293b" stroke-width="4"/>
+    <circle cx="24" cy="4" r="15" fill="none" stroke="#1e293b" stroke-width="4"/>
+    <polyline points="-24,4 -4,-18 18,-18 24,4 -4,-18 -2,4" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Objet 3 : Tente 2 Secondes Auto-Pliante (600, 415) -->
+  <g transform="translate(600, 415)">
+    <rect x="-46" y="24" width="92" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <path d="M -38 18 Q 0 -36 38 18 Z" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+    <path d="M -10 18 L 0 -4 L 10 18 Z" fill="#064e3b"/>
+  </g>
+
+  <!-- Objet 4 : Semelles Énergie Cinétique (770, 500) -->
+  <g transform="translate(770, 500)">
+    <ellipse cx="0" cy="100" rx="46" ry="11" fill="#0f172a" opacity="0.24"/>
+    <rect x="-42" y="24" width="84" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <path d="M -28 8 Q -12 -18 8 -14 L 30 2 L 30 14 L -28 14 Z" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="-28" y1="15" x2="30" y2="15" stroke="#facc15" stroke-width="5"/>
+  </g>
+
+  <!-- Objet 5 : Ballon Solaire Indégonflable (940, 410) -->
+  <g transform="translate(940, 410)">
+    <rect x="-40" y="24" width="80" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+    <circle cx="0" cy="-6" r="24" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
+    <path d="M -22 -6 Q 0 -18 22 -6 M -16 -22 Q 0 -6 -16 10 M 16 -22 Q 0 -6 16 10" fill="none" stroke="#ffedd5" stroke-width="2.5"/>
+  </g>
+</svg>
