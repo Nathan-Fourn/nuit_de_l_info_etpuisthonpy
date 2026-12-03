@@ -2,48 +2,64 @@
   <defs>
     <linearGradient id="autoWall" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#f1f5f9"/>
-      <stop offset="68%" stop-color="#e2e8f0"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+      <stop offset="65%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
     <linearGradient id="autoFloor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#475569"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
   </defs>
 
-  <!-- Mur soufflerie + coin Red Bull à droite -->
+  <!-- Mur soufflerie + zone Red Bull -->
   <rect width="1200" height="430" fill="url(#autoWall)"/>
-  <g fill="none" stroke="#94a3b8" stroke-width="3" opacity="0.45">
-    <path d="M 140 120 Q 450 90 780 130"/>
-    <path d="M 160 170 Q 470 140 790 180"/>
-    <path d="M 180 220 Q 490 190 800 230"/>
+  <g fill="none" stroke="#60a5fa" stroke-width="3" stroke-dasharray="14 10" opacity="0.55">
+    <path d="M 140 120 Q 450 85 780 125">
+      <animate attributeName="stroke-dashoffset" values="0;-48" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 160 175 Q 470 140 790 180">
+      <animate attributeName="stroke-dashoffset" values="0;-48" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 180 230 Q 490 195 800 235">
+      <animate attributeName="stroke-dashoffset" values="0;-48" dur="2.8s" repeatCount="indefinite"/>
+    </path>
   </g>
 
   <!-- Bannière Coin Red Bull (< 300 Mo) -->
-  <rect x="835" y="75" width="285" height="92" rx="12" fill="#0f172a" stroke="#ef4444" stroke-width="4"/>
-  <circle cx="875" cy="121" r="22" fill="#facc15"/>
-  <text x="995" y="114" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="800">COIN RED BULL</text>
-  <text x="995" y="142" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="15" font-weight="700">MÉMOIRE MAX : 300 MO</text>
+  <rect x="830" y="70" width="295" height="98" rx="14" fill="#090d16" stroke="#ef4444" stroke-width="4"/>
+  <circle cx="876" cy="119" r="24" fill="#facc15"/>
+  <path d="M 862 119 L 890 119 M 876 105 L 876 133" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+  <text x="1002" y="110" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="800">COIN RED BULL</text>
+  <text x="1002" y="138" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="14" font-weight="700">MÉMOIRE MAX : 300 MO</text>
 
-  <!-- Sol atelier -->
+  <!-- Sol atelier & ligne racing -->
   <rect x="0" y="430" width="1200" height="270" fill="url(#autoFloor)"/>
-  <line x1="0" y1="430" x2="1200" y2="430" stroke="#ef4444" stroke-width="5"/>
+  <rect x="0" y="427" width="1200" height="7" fill="#ef4444"/>
+  <g stroke="#64748b" stroke-width="2" opacity="0.45">
+    <line x1="600" y1="434" x2="600" y2="700"/>
+    <line x1="350" y1="434" x2="150" y2="700"/>
+    <line x1="850" y1="434" x2="1050" y2="700"/>
+  </g>
 
   <!-- Porte gauche : Retour au Hall (95, 360) -->
   <g>
-    <rect x="35" y="275" width="120" height="155" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
-    <rect x="48" y="288" width="94" height="142" rx="8" fill="#1d4ed8" opacity="0.8"/>
+    <rect x="34" y="272" width="122" height="158" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="5"/>
+    <rect x="46" y="284" width="98" height="146" rx="8" fill="#1d4ed8" opacity="0.82"/>
+    <rect x="34" y="242" width="122" height="22" rx="6" fill="#172554"/>
+    <text x="95" y="257" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="11" font-weight="700">← HALL</text>
   </g>
 
   <!-- Porte droite : Salle Sport (1105, 360) -->
   <g>
-    <rect x="1045" y="275" width="120" height="155" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="5"/>
-    <rect x="1058" y="288" width="94" height="142" rx="8" fill="#047857" opacity="0.82"/>
+    <rect x="1044" y="272" width="122" height="158" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="5"/>
+    <rect x="1056" y="284" width="98" height="146" rx="8" fill="#047857" opacity="0.85"/>
+    <rect x="1044" y="242" width="122" height="22" rx="6" fill="#064e3b"/>
+    <text x="1105" y="257" text-anchor="middle" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SPORT →</text>
   </g>
 
   <!-- Objet 1 : Micro-Citadine Modulable (260, 410) -->
   <g transform="translate(260, 410)">
-    <rect x="-46" y="25" width="92" height="70" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <rect x="-46" y="24" width="92" height="72" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
     <path d="M -38 10 L -24 -18 L 16 -18 L 36 10 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
     <circle cx="-20" cy="12" r="9" fill="#0f172a"/>
     <circle cx="20" cy="12" r="9" fill="#0f172a"/>
@@ -51,7 +67,8 @@
 
   <!-- Objet 2 : Pneu Sans Air (430, 500) -->
   <g transform="translate(430, 500)">
-    <rect x="-42" y="25" width="84" height="70" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <ellipse cx="0" cy="100" rx="46" ry="11" fill="#020617" opacity="0.35"/>
+    <rect x="-42" y="24" width="84" height="72" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
     <circle cx="0" cy="-8" r="24" fill="none" stroke="#1e293b" stroke-width="8"/>
     <circle cx="0" cy="-8" r="10" fill="#94a3b8"/>
     <g stroke="#ef4444" stroke-width="2.5">
@@ -62,7 +79,7 @@
 
   <!-- Objet 3 : Prototype Biocarburant Algues (600, 415) -->
   <g transform="translate(600, 415)">
-    <rect x="-44" y="25" width="88" height="70" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <rect x="-44" y="24" width="88" height="72" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
     <rect x="-24" y="-24" width="48" height="40" rx="10" fill="#4ade80" stroke="#166534" stroke-width="3"/>
     <circle cx="-8" cy="-8" r="5" fill="#bbf7d0"/>
     <circle cx="8" cy="2" r="4" fill="#bbf7d0"/>
@@ -71,7 +88,8 @@
 
   <!-- Objet 4 : Tableau de Bord Zéro-Écran (770, 500) -->
   <g transform="translate(770, 500)">
-    <rect x="-46" y="25" width="92" height="70" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <ellipse cx="0" cy="100" rx="48" ry="11" fill="#020617" opacity="0.35"/>
+    <rect x="-46" y="24" width="92" height="72" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
     <rect x="-34" y="-18" width="68" height="32" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
     <circle cx="-16" cy="-2" r="7" fill="#cbd5e1"/>
     <circle cx="0" cy="-2" r="7" fill="#f59e0b"/>
@@ -80,7 +98,7 @@
 
   <!-- Objet 5 : Coin Red Bull Châssis Ultra-Léger (940, 410) -->
   <g transform="translate(940, 410)">
-    <rect x="-48" y="25" width="96" height="70" rx="6" fill="#f8fafc" stroke="#ef4444" stroke-width="3"/>
+    <rect x="-48" y="24" width="96" height="72" rx="6" fill="#f8fafc" stroke="#ef4444" stroke-width="3"/>
     <path d="M -40 10 L -10 -12 L 40 -4 L 36 10 Z" fill="#1d4ed8" stroke="#facc15" stroke-width="2.5"/>
     <polygon points="10,-10 26,-26 32,-6" fill="#ef4444"/>
     <circle cx="-20" cy="12" r="8" fill="#0f172a"/>
