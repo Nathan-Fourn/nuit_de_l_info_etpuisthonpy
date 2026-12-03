@@ -1,32 +1,120 @@
 [
   {
     "id": "socks",
+    "slug": "socks",
     "type": "socks",
-    "name_fr": "Chaussettes de sport Kiprun",
-    "name_en": "Kiprun sports socks",
+    "name_fr": "Chaussettes de sport hautes RS 100 (lot de 3)",
+    "name_en": "RS 100 high sports socks (pack of 3)",
     "data": {
-      "tagline_fr": "Le confort invisible, kilomètre après kilomètre.",
-      "tagline_en": "Invisible comfort, mile after mile.",
+      "brand": "Artengo",
+      "official": true,
+      "tagline_fr": "Majorité coton et renforts bouclettes : de quoi débuter le sport en toute confiance.",
+      "tagline_en": "Mostly cotton with terry reinforcements: start playing sports with confidence.",
+      "beginner_fr": "Idéal pour débuter sans ampoules : le coton doux absorbe la transpiration et les renforts protègent le talon.",
+      "beginner_en": "Ideal for beginners with zero blisters: soft cotton wicks sweat while padded heels protect your feet.",
+      "expert_fr": "Tricotage anatomique 79 % coton peigné, 18 % polyester hydrophobe, 2 % polyamide haute ténacité et 1 % élasthanne de maintien.",
+      "expert_en": "Anatomical knit: 79% combed cotton, 18% moisture-wicking polyester, 2% high-tenacity polyamide, 1% elastane lock.",
       "packs": [
-        { "label": "Lot de 3", "price": 9.99 },
-        { "label": "Lot de 6", "price": 17.99 }
+        { "label": "Lot de 3 – noir", "label_en": "Pack of 3 – black", "price": 3.0 },
+        { "label": "Lot de 3 – blanc", "label_en": "Pack of 3 – white", "price": 3.79 },
+        { "label": "Lot de 3 – blanc ultra", "label_en": "Pack of 3 – ultra white", "price": 3.99 }
       ],
-      "resistance": 7
+      "resistance": 8,
+      "climate_kg_co2e": 1.45,
+      "guarantee_years": 2,
+      "rating": { "score": 4.76, "count": 6927 },
+      "benefits_fr": [
+        "Résistance au frottement : talon et pointe renforcés.",
+        "Limitation des irritations : bouclettes douces sur les zones d'appui.",
+        "Maintien : bande élastique voûte plantaire qui ne glisse pas."
+      ],
+      "benefits_en": [
+        "Abrasion resistance: reinforced heel and toe.",
+        "Less chafing: terry cushioning on pressure zones.",
+        "Support: arch elastic band stays locked in place."
+      ],
+      "reviews": [
+        { "tag": "value", "author": "Camille", "rating": 5, "fr": "Imbattables à 3 € le lot, tiennent toute la saison.", "en": "Unbeatable at €3 a pack, last a whole season." },
+        { "tag": "durability", "author": "Yanis", "rating": 5, "fr": "Après 40 lavages, les bouclettes restent épaisses.", "en": "After 40 washes, the terry padding is still thick." },
+        { "tag": "terrain", "author": "Lina", "rating": 4, "fr": "Zéro ampoule même sur deux heures de match en salle.", "en": "Zero blisters even during two-hour indoor matches." }
+      ]
     }
   },
   {
     "id": "bike",
+    "slug": "bike",
     "type": "bike",
-    "name_fr": "Vélo Gravel Van Rysel",
-    "name_en": "Van Rysel Gravel bike",
+    "name_fr": "Vélo gravel GRVL AF SRAM Apex 1x12v",
+    "name_en": "GRVL AF SRAM Apex 1x12s gravel bike",
     "data": {
-      "price": 1499,
-      "geometry": { "Reach": "385 mm", "Stack": "575 mm", "Empattement": "1030 mm" },
-      "components": ["Cadre carbone", "Groupe 1x11", "Freins à disque hydrauliques"],
-      "workshop": "Montage en atelier sous 48 h",
-      "repair_fr": "Pièces détachées disponibles 10 ans, guide de réparation inclus.",
-      "repair_en": "Spare parts available for 10 years, repair guide included.",
-      "accessories": ["Casque", "Sacoche de cadre", "Kit de réparation crevaison"]
+      "brand": "Van Rysel",
+      "official": true,
+      "price": 1149.99,
+      "tagline_fr": "En quête de liberté et de nature ? Direction hors des sentiers battus, en sécurité.",
+      "tagline_en": "Craving freedom and nature? Head off the beaten track, safely.",
+      "beginner_fr": "Un seul levier pour passer vos 12 vitesses sans jamais vous tromper, des freins progressifs sous la pluie et des pneus larges ultra-stables.",
+      "beginner_en": "One single shifter for all 12 gears so you never miss a shift, confident hydraulic brakes in the rain, and wide stable tires.",
+      "expert_fr": "Cadre Al 6061 T6 double épaisseur + fourche carbone, groupe mono-plateau SRAM Apex 40T / cassette 11-44T, disques 160 mm, Hutchinson Touareg 700x45C tubeless ready (10,88 kg).",
+      "expert_en": "Double-butted 6061 aluminum frame + carbon fork, SRAM Apex 1x12 (40T / 11-44T), 160 mm hydraulic discs, Hutchinson Touareg 700x45C tubeless ready (10.88 kg).",
+      "geometry": {
+        "Cadre": "Aluminium 6061 double épaisseur",
+        "Fourche": "Carbone",
+        "Pneus": "Hutchinson Touareg 700x45C tubeless ready",
+        "Poids (taille M)": "10,88 kg",
+        "Charge max": "110 kg (cycliste + chargement)"
+      },
+      "components": [
+        "Transmission SRAM Apex 12 vitesses, mono plateau 40T, cassette 11/44",
+        "Freins à disque hydrauliques SRAM Apex D1, 160 mm",
+        "Roues aluminium tubeless ready",
+        "Selle Decathlon Confort 30°"
+      ],
+      "workshop": "Révision, réglages et pièces détachées disponibles en atelier Decathlon",
+      "repair_fr": "Garantie à vie sur le cadre, 5 ans sur la fourche carbone. Éligible Seconde Vie & pièces détachées vendues séparément.",
+      "repair_en": "Lifetime frame warranty, 5-year carbon fork warranty. Second Life eligible with spare parts sold separately.",
+      "climate_kg_co2e": 142,
+      "guarantee_years": 99,
+      "rating": { "score": 4.46, "count": 137 },
+      "accessories": ["Casque route/gravel", "Kit de réparation crevaison", "Sacoche de cadre bikepacking"],
+      "reviews": [
+        { "tag": "terrain", "author": "Théo", "rating": 5, "fr": "Impérial sur chemins blancs et pistes forestières avec les 45 mm.", "en": "Rock-solid on dirt roads and forest trails thanks to the 45 mm tires." },
+        { "tag": "durability", "author": "Sarah", "rating": 5, "fr": "Cadre garanti à vie et patte de dérailleur trouvée en 2 min à l'atelier.", "en": "Lifetime frame warranty and spare hanger available in 2 min at the workshop." },
+        { "tag": "value", "author": "Maxime", "rating": 4, "fr": "Transmission 1x12 hydraulique à ce prix, imbattable.", "en": "Hydraulic 1x12 drivetrain at this price point is hard to beat." }
+      ]
+    }
+  },
+  {
+    "id": "socks-2046",
+    "slug": "socks-2046",
+    "type": "socks",
+    "name_fr": "Chaussettes Jumelles Auto-Appairantes (2046)",
+    "name_en": "Self-Pairing Twin Socks (2046)",
+    "data": {
+      "brand": "Decathlon Lab 2046",
+      "tagline_fr": "Une fibre magnétique recyclée : la chaussette orpheline appartient enfin au passé.",
+      "tagline_en": "Recycled magnetic thread: the lonely lost sock is finally history.",
+      "beginner_fr": "Elles se retrouvent toutes seules à la sortie du tambour et restent sèches sous la pluie.",
+      "beginner_en": "They automatically snap back together out of the wash and stay dry in rain.",
+      "expert_fr": "Filament biomimétique à mémoire de forme, résistance abrasion niveau 10/10, 0,8 kg CO₂e.",
+      "expert_en": "Biomimetic shape-memory filament, 10/10 abrasion rating, 0.8 kg CO₂e.",
+      "packs": [
+        { "label": "Paire unique inséparable", "label_en": "Single inseparable pair", "price": 4.5 },
+        { "label": "Lot de 3 paires", "label_en": "Pack of 3 pairs", "price": 11.9 }
+      ],
+      "resistance": 10,
+      "climate_kg_co2e": 0.8,
+      "guarantee_years": 5,
+      "rating": { "score": 4.95, "count": 4200 },
+      "benefits_fr": [
+        "Aimantation douce en sortie de machine.",
+        "Fibre 100 % issue de filets de pêche recyclés.",
+        "Zéro couture aux orteils."
+      ],
+      "benefits_en": [
+        "Soft magnetic pairing right out of the washer.",
+        "100% recycled ocean-net yarn.",
+        "Zero toe seams."
+      ]
     }
   }
 ]

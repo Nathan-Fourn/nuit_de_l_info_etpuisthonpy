@@ -32,6 +32,10 @@ export function createCartelController(elements, callbacks) {
         elements.summary.textContent = getLocalizedField(item, "summary", lang);
         elements.humor.textContent = getLocalizedField(item, "humor", lang);
 
+        if (elements.decathlonCta) {
+            elements.decathlonCta.hidden = !item.decathlon_slug;
+        }
+
         const hasMultiple = Array.isArray(roomItems) && roomItems.length > 1;
         elements.prevBtn.disabled = !hasMultiple;
         elements.nextBtn.disabled = !hasMultiple;

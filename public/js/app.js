@@ -17,6 +17,11 @@ import {
     renderMuseumMap,
     toPercentCoords
 } from "./navigation.js";
+import { loadLang as loadCrossingLang, onLangChange } from "../assets/js/i18n.js";
+import { initNetwork } from "../assets/js/network.js";
+import { initCrossing } from "../assets/js/crossing/crossing.js";
+import { openQuiz } from "../assets/js/quiz/quiz.js";
+import { mountProduct } from "../assets/js/products/renderer.js";
 
 const svgCache = new Map();
 
@@ -68,8 +73,13 @@ export async function initMuseumApp() {
         lang: initialLang,
         theme: "light",
         comfort: false,
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        activeProductId: "socks",
         trail: initialRoom === "hall" ? ["hall"] : ["hall", initialRoom],
-        visitedItems: new Set()
+        visitedItems: new Set(),
+        syncingLang: false
     };
 
     const dom = {
@@ -80,6 +90,7 @@ export async function initMuseumApp() {
         roomTitle: document.getElementById("room-title"),
         roomDesc: document.getElementById("room-description"),
         viewport: document.getElementById("room-viewport"),
+        camera: document.getElementById("room-camera"),
         svgContainer: document.getElementById("room-svg-container"),
         hotspots: document.getElementById("room-hotspots"),
         doorsBar: document.getElementById("room-doors-bar"),
@@ -93,7 +104,21 @@ export async function initMuseumApp() {
         mapBlueprint: document.getElementById("map-blueprint-wrap"),
         mapGrid: document.getElementById("museum-map-grid"),
         openMapBtn: document.getElementById("btn-open-map"),
-        closeMapBtn: document.getElementById("btn-close-map")
+        closeMapBtn: document.getElementById("btn-close-map"),
+        decathlonModal: document.getElementById("decathlon-modal"),
+        openDecathlonBtn: document.getElementById("btn-open-decathlon"),
+        closeDecathlonBtn: document.getElementById("btn-close-decathlon"),
+        decathlonRoot: document.getElementById("decathlon-product-root"),
+        decathlonTabs: document.querySelectorAll(".decathlon-tab"),
+        crossingSlot: document.getElementById("traversee-slot"),
+        toggleCrossingBtn: document.getElementById("btn-toggle-crossing"),
+        openQuizBtn: document.getElementById("btn-open-quiz"),
+        hudZoomIn: document.getElementById("hud-zoom-in"),
+        hudZoomOut: document.getElementById("hud-zoom-out"),
+        hudPanLeft: document.getElementById("hud-pan-left"),
+        hudPanRight: document.getElementById("hud-pan-right"),
+        hudReset: document.getElementById("hud-reset"),
+        hudAudio: document.getElementById("hud-audio")
     };
 
     const cartel = createCartelController(
@@ -106,6 +131,7 @@ export async function initMuseumApp() {
             inventor: document.getElementById("cartel-inventor"),
             summary: document.getElementById("cartel-summary"),
             humor: document.getElementById("cartel-humor"),
+            decathlonCta: document.getElementById("cartel-decathlon-cta"),
             prevBtn: document.getElementById("btn-prev-item"),
             nextBtn: document.getElementById("btn-next-item"),
             closeBtn: document.getElementById("btn-close-cartel")
@@ -124,6 +150,35 @@ export async function initMuseumApp() {
         }
     );
 
+    function applyCameraTransform() {
+        const maxPan = Math.max(0, (state.zoom - 1) * 180 + 40);
+        state.panX = Math.max(-maxPan, Math.min(maxPan, state.panX));
+        state.panY = Math.max(-maxPan * 0.55, Math.min(maxPan * 0.55, state.panY));
+        dom.camera.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+    }
+
+    function resetCamera() {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        applyCameraTransform();
+    }
+
+    function speakCurrentRoom() {
+        if (!("speechSynthesis" in window)) {
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const room = findRoomBySlug(state.rooms, state.currentRoomSlug);
+        if (!room) {
+            return;
+        }
+        const text = `${getLocalizedField(room, "name", state.lang)}. ${getLocalizedField(room, "description", state.lang)}`;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = state.lang === "en" ? "en-US" : "fr-FR";
+        window.speechSynthesis.speak(utterance);
+    }
+
     function updateCounters() {
         const roomItems = getItemsForRoom(state.items, state.currentRoomSlug);
         const visitedInRoom = roomItems.filter((item) => state.visitedItems.has(item.id)).length;
@@ -140,6 +195,7 @@ export async function initMuseumApp() {
         const isDark = state.theme === "dark";
         document.documentElement.setAttribute("data-theme", state.theme);
         document.body.classList.toggle("tunnel-dark", isDark);
+        document.body.classList.toggle("theme-dark", isDark);
         dom.themeBtn.setAttribute("aria-pressed", String(isDark));
         dom.themeIcon.textContent = isDark ? "☀️" : "🌙";
         const labelSpan = dom.themeBtn.querySelector("[data-i18n]");
@@ -181,7 +237,7 @@ export async function initMuseumApp() {
             btn.style.top = pos.top;
 
             const badgeText = document.createElement("span");
-            badgeText.textContent = visited ? "✓" : String(index + 1);
+            badgeText.textContent = visited ? "✓" : item.decathlon_slug ? "⚡" : String(index + 1);
             btn.appendChild(badgeText);
 
             const title = getLocalizedField(item, "title", state.lang);
@@ -195,7 +251,11 @@ export async function initMuseumApp() {
 
             btn.addEventListener("click", () => {
                 state.visitedItems.add(item.id);
-                cartel.open(item, state.lang, roomItems, btn);
+                if (item.decathlon_slug) {
+                    openDecathlonModal(item.decathlon_slug);
+                } else {
+                    cartel.open(item, state.lang, roomItems, btn);
+                }
                 renderHotspots();
                 updateCounters();
             });
@@ -221,7 +281,7 @@ export async function initMuseumApp() {
             }
 
             const doorLabel = getLocalizedField(door, "label", state.lang) || door.target;
-            btn.textContent = `🚪 ${doorLabel}`;
+            btn.textContent = `▲ ${doorLabel}`;
             btn.setAttribute("aria-label", `${getTranslation("enterDoorPrefix", state.lang)} ${doorLabel}`);
             btn.addEventListener("click", () => goToRoom(door.target));
             dom.hotspots.appendChild(btn);
@@ -260,6 +320,7 @@ export async function initMuseumApp() {
         }
         state.currentRoomSlug = room.slug;
         updateUrlParams(room.slug, state.lang);
+        resetCamera();
 
         dom.roomTitle.textContent = getLocalizedField(room, "name", state.lang);
         dom.roomDesc.textContent = getLocalizedField(room, "description", state.lang);
@@ -291,12 +352,26 @@ export async function initMuseumApp() {
         await renderRoom();
     }
 
-    async function setLang(nextLang) {
+    async function setLang(nextLang, { syncCrossing = true } = {}) {
         state.lang = normalizeLang(nextLang);
         await loadExternalTranslations(state.lang);
         applyDomTranslations(document, state.lang);
         updateLangButton();
+        if (syncCrossing && !state.syncingLang) {
+            state.syncingLang = true;
+            try {
+                await loadCrossingLang(state.lang);
+            } catch {
+                // Ignore si le fichier i18n n'est pas joignable
+            } finally {
+                state.syncingLang = false;
+            }
+        }
         await renderRoom();
+
+        if (!dom.decathlonModal.hidden) {
+            await mountProduct(state.activeProductId, dom.decathlonRoot);
+        }
 
         const openItem = cartel.getActiveItem();
         if (openItem) {
@@ -324,6 +399,75 @@ export async function initMuseumApp() {
         dom.openMapBtn.focus();
     }
 
+    async function openDecathlonModal(productId = state.activeProductId) {
+        state.activeProductId = productId;
+        dom.decathlonTabs.forEach((tab) => {
+            tab.classList.toggle("is-active", tab.dataset.productId === productId);
+        });
+        dom.decathlonModal.hidden = false;
+        await mountProduct(productId, dom.decathlonRoot);
+        dom.closeDecathlonBtn.focus();
+    }
+
+    function closeDecathlonModal() {
+        if (dom.decathlonModal.hidden) {
+            return;
+        }
+        dom.decathlonModal.hidden = true;
+        dom.openDecathlonBtn.focus();
+    }
+
+    // HUD Caméra dynamique (façon visite virtuelle Louvre)
+    dom.hudZoomIn.addEventListener("click", () => {
+        state.zoom = Math.min(2.2, Number((state.zoom + 0.25).toFixed(2)));
+        applyCameraTransform();
+    });
+    dom.hudZoomOut.addEventListener("click", () => {
+        state.zoom = Math.max(1, Number((state.zoom - 0.25).toFixed(2)));
+        applyCameraTransform();
+    });
+    dom.hudPanLeft.addEventListener("click", () => {
+        if (state.zoom === 1) {
+            state.zoom = 1.25;
+        }
+        state.panX += 90;
+        applyCameraTransform();
+    });
+    dom.hudPanRight.addEventListener("click", () => {
+        if (state.zoom === 1) {
+            state.zoom = 1.25;
+        }
+        state.panX -= 90;
+        applyCameraTransform();
+    });
+    dom.hudReset.addEventListener("click", resetCamera);
+    dom.hudAudio.addEventListener("click", speakCurrentRoom);
+
+    // Drag-to-pan sur la galerie
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    dom.viewport.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) {
+            return;
+        }
+        isDragging = true;
+        dragStartX = e.clientX - state.panX;
+        dragStartY = e.clientY - state.panY;
+    });
+    window.addEventListener("pointermove", (e) => {
+        if (!isDragging) {
+            return;
+        }
+        state.panX = e.clientX - dragStartX;
+        state.panY = e.clientY - dragStartY;
+        applyCameraTransform();
+    });
+    window.addEventListener("pointerup", () => {
+        isDragging = false;
+    });
+
+    // Actions principales
     dom.langBtn.addEventListener("click", () => {
         setLang(state.lang === "fr" ? "en" : "fr");
     });
@@ -343,10 +487,36 @@ export async function initMuseumApp() {
         }
     });
 
+    // Decathlon Caméléon
+    dom.openDecathlonBtn.addEventListener("click", () => openDecathlonModal());
+    dom.closeDecathlonBtn.addEventListener("click", closeDecathlonModal);
+    dom.decathlonModal.addEventListener("click", (event) => {
+        if (event.target === dom.decathlonModal) {
+            closeDecathlonModal();
+        }
+    });
+    dom.decathlonTabs.forEach((tab) => {
+        tab.addEventListener("click", () => openDecathlonModal(tab.dataset.productId));
+    });
+    document.getElementById("btn-launch-decathlon-from-cartel")?.addEventListener("click", () => {
+        const active = cartel.getActiveItem();
+        cartel.close();
+        openDecathlonModal(active?.decathlon_slug || "bike");
+    });
+
+    // Traversée & Quiz (Aeryn)
+    dom.toggleCrossingBtn.addEventListener("click", () => {
+        const nextHidden = !dom.crossingSlot.hidden;
+        dom.crossingSlot.hidden = nextHidden;
+        dom.toggleCrossingBtn.setAttribute("aria-expanded", String(!nextHidden));
+    });
+    dom.openQuizBtn.addEventListener("click", () => openQuiz());
+
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             cartel.close();
             closeMapModal();
+            closeDecathlonModal();
         } else if (cartel.getActiveItem()) {
             if (event.key === "ArrowLeft") {
                 cartel.cycle(-1);
@@ -357,7 +527,19 @@ export async function initMuseumApp() {
     });
 
     try {
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("/sw.js").catch(() => {});
+        }
         await loadExternalTranslations(state.lang);
+        await loadCrossingLang(state.lang).catch(() => {});
+        onLangChange((nextLang) => {
+            if (!state.syncingLang && nextLang !== state.lang) {
+                setLang(nextLang, { syncCrossing: false });
+            }
+        });
+        initNetwork();
+        initCrossing();
+
         applyDomTranslations(document, state.lang);
         updateLangButton();
 
@@ -369,16 +551,17 @@ export async function initMuseumApp() {
         dom.roomDesc.textContent = getTranslation("loadError", state.lang);
     }
 
-    // Point d'extension propre pour les modules Traversée / Quiz / Decathlon (Aeryn & Nathan)
     window.MuseumApp = {
         goToRoom,
         setLang,
         setTheme,
+        openDecathlonModal,
         getState: () => ({
             currentRoomSlug: state.currentRoomSlug,
             lang: state.lang,
             theme: state.theme,
             comfort: state.comfort,
+            zoom: state.zoom,
             visitedCount: state.visitedItems.size
         })
     };

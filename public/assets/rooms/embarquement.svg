@@ -1,117 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Salle Embarquement et Tunnel sous la Manche">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Galerie 3D Embarquement Tunnel sous la Manche">
   <defs>
-    <linearGradient id="tunnelCeiling" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="embCeil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="embBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#075985"/>
+    </linearGradient>
+    <linearGradient id="embSideL" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#082f49"/>
-      <stop offset="55%" stop-color="#0c4a6e"/>
-      <stop offset="100%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0e4f75"/>
     </linearGradient>
-    <linearGradient id="platformFloor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#cbd5e1"/>
-      <stop offset="100%" stop-color="#64748b"/>
+    <linearGradient id="embSideR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0e4f75"/>
+      <stop offset="100%" stop-color="#082f49"/>
     </linearGradient>
-    <linearGradient id="waterBeam" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    <linearGradient id="embFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
   </defs>
 
-  <!-- Voûte sous-marine du tunnel -->
-  <rect width="1200" height="430" fill="url(#tunnelCeiling)"/>
-  <g fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.28">
-    <ellipse cx="600" cy="430" rx="680" ry="390"/>
-    <ellipse cx="600" cy="430" rx="520" ry="320"/>
-    <ellipse cx="600" cy="430" rx="360" ry="250"/>
-  </g>
-
-  <!-- Verrière océanique animée doucement -->
-  <g fill="#7dd3fc" opacity="0.65">
-    <path d="M 220 115 Q 260 88 300 115 Q 260 142 220 115 M 296 115 L 318 100 L 318 130 Z">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 35,-6; 0,0" dur="9s" repeatCount="indefinite"/>
+  <!-- Plafond et verrière sous-marine -->
+  <polygon points="0,0 1200,0 1000,128 200,128" fill="url(#embCeil)"/>
+  <polygon points="260,18 940,18 880,96 320,96" fill="#0369a1" opacity="0.85" stroke="#38bdf8" stroke-width="3"/>
+  <g fill="#7dd3fc" opacity="0.7">
+    <path d="M 390 56 Q 420 40 450 56 Q 420 72 390 56 M 446 56 L 460 46 L 460 66 Z">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 45,0; 0,0" dur="8s" repeatCount="indefinite"/>
     </path>
-    <path d="M 850 95 Q 892 70 934 95 Q 892 120 850 95 M 930 95 L 952 80 L 952 110 Z">
-      <animateTransform attributeName="transform" type="translate" values="0,0; -32,5; 0,0" dur="11s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="480" cy="80" r="7"/>
-    <circle cx="505" cy="58" r="4"/>
-    <circle cx="715" cy="140" r="6"/>
   </g>
 
-  <!-- Quai et ligne jaune de sécurité -->
-  <rect x="0" y="430" width="1200" height="270" fill="url(#platformFloor)"/>
-  <rect x="0" y="430" width="1200" height="11" fill="#facc15"/>
-  <g stroke="#e2e8f0" stroke-width="2" opacity="0.45">
-    <line x1="600" y1="441" x2="600" y2="700"/>
-    <line x1="350" y1="441" x2="180" y2="700"/>
-    <line x1="850" y1="441" x2="1020" y2="700"/>
+  <!-- Murs latéraux & mur du fond -->
+  <polygon points="0,0 200,128 200,475 0,605" fill="url(#embSideL)"/>
+  <rect x="200" y="128" width="800" height="347" fill="url(#embBack)"/>
+  <polygon points="1000,128 1200,0 1200,605 1000,475" fill="url(#embSideR)"/>
+
+  <!-- Sol pierre grise + ligne jaune Shuttle -->
+  <polygon points="0,605 200,475 1000,475 1200,605 1200,700 0,700" fill="url(#embFloor)"/>
+  <polygon points="200,475 1000,475 1020,488 180,488" fill="#facc15"/>
+  <g stroke="#cbd5e1" stroke-width="1.5" opacity="0.35">
+    <line x1="200" y1="488" x2="0" y2="605"/>
+    <line x1="600" y1="488" x2="600" y2="700"/>
+    <line x1="1000" y1="488" x2="1200" y2="605"/>
   </g>
 
-  <!-- Panneau d'affichage Shuttle -->
-  <rect x="360" y="70" width="480" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-  <text x="600" y="100" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="18" font-weight="700">CALAIS ↔ FOLKESTONE · SHUTTLE</text>
-  <text x="600" y="121" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="13" font-weight="700">35 MIN · MODE HORS-LIGNE ACTIF</text>
-
-  <!-- Faisceaux -->
-  <g pointer-events="none">
-    <polygon points="260,165 215,410 305,410" fill="url(#waterBeam)"/>
-    <polygon points="600,165 545,415 655,415" fill="url(#waterBeam)"/>
-    <polygon points="940,165 895,410 985,410" fill="url(#waterBeam)"/>
-  </g>
-
-  <!-- Porte gauche : Salle Sport (95, 360) -->
+  <!-- Porte gauche : Salle Sport (115, 390) -->
   <g>
-    <rect x="34" y="272" width="122" height="158" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="5"/>
-    <rect x="46" y="284" width="98" height="146" rx="8" fill="#0f766e" opacity="0.85"/>
-    <rect x="34" y="242" width="122" height="22" rx="6" fill="#064e3b"/>
-    <text x="95" y="257" text-anchor="middle" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="11" font-weight="700">← SPORT</text>
+    <polygon points="70,250 155,222 155,498 70,552" fill="#0f172a" stroke="#10b981" stroke-width="4"/>
+    <polygon points="82,262 148,238 148,492 82,538" fill="#047857" opacity="0.82"/>
   </g>
 
-  <!-- Porte droite : Retour au Hall (1105, 360) -->
+  <!-- Porte percée fond-droite : Retour au Hall (880, 325) -->
   <g>
-    <rect x="1044" y="272" width="122" height="158" rx="12" fill="#0f172a" stroke="#facc15" stroke-width="5"/>
-    <rect x="1056" y="284" width="98" height="146" rx="8" fill="#1e3a8a" opacity="0.85"/>
-    <rect x="1044" y="242" width="122" height="22" rx="6" fill="#172554"/>
-    <text x="1105" y="257" text-anchor="middle" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="11" font-weight="700">HALL →</text>
+    <rect x="826" y="220" width="108" height="255" fill="#64748b"/>
+    <rect x="834" y="228" width="92" height="247" fill="#fef3c7"/>
+    <polygon points="834,228 864,248 864,455 834,475" fill="#e7decb"/>
+    <rect x="864" y="248" width="62" height="207" fill="#f5efe6"/>
   </g>
 
-  <!-- Objet 1 : Compagnon Hors-Ligne (260, 410) -->
-  <g transform="translate(260, 410)">
-    <rect x="-40" y="24" width="80" height="72" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-    <rect x="-27" y="-23" width="54" height="40" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-    <path d="M -14 -4 Q 0 -18 14 -4" fill="none" stroke="#4ade80" stroke-width="3"/>
-    <circle cx="0" cy="5" r="3.5" fill="#4ade80"/>
+  <!-- Grand Tableau Central : Shuttle Hydro-Silencieux (600, 295) -->
+  <g transform="translate(600, 295)">
+    <rect x="-142" y="-110" width="284" height="196" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+    <rect x="-128" y="-96" width="256" height="168" fill="#082f49"/>
+    <rect x="-105" y="-82" width="210" height="32" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="0" y="-62" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="13" font-weight="700">SHUTTLE · 35 MIN · OFFLINE OK</text>
+    <path d="M -82 32 L -46 -12 L 66 -12 Q 86 -12 86 32 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="3"/>
+    <rect x="-32" y="-2" width="38" height="14" rx="4" fill="#bae6fd"/>
+    <rect x="16" y="-2" width="34" height="14" rx="4" fill="#bae6fd"/>
   </g>
 
-  <!-- Objet 2 : Valise à Lévitation (430, 500) -->
-  <g transform="translate(430, 500)">
-    <ellipse cx="0" cy="100" rx="46" ry="11" fill="#0f172a" opacity="0.22"/>
-    <rect x="-42" y="24" width="84" height="72" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-    <ellipse cx="0" cy="15" rx="30" ry="6" fill="#38bdf8" opacity="0.65"/>
-    <rect x="-25" y="-26" width="50" height="33" rx="6" fill="#eab308" stroke="#713f12" stroke-width="3"/>
-    <path d="M -10 -26 L -10 -36 L 10 -36 L 10 -26" fill="none" stroke="#334155" stroke-width="3"/>
+  <!-- Objet 1 : Compagnon Hors-Ligne (270, 315) -->
+  <g transform="translate(270, 315)">
+    <rect x="-46" y="-50" width="92" height="96" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+    <path d="M -16 4 Q 0 -14 16 4" fill="none" stroke="#4ade80" stroke-width="4"/>
+    <circle cx="0" cy="14" r="4" fill="#4ade80"/>
   </g>
 
-  <!-- Objet 3 : Shuttle Hydro-Silencieux (600, 415) -->
-  <g transform="translate(600, 415)">
-    <rect x="-52" y="24" width="104" height="72" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-    <path d="M -44 12 L -20 -18 L 38 -18 Q 50 -18 50 12 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
-    <rect x="-12" y="-10" width="22" height="10" rx="3" fill="#bae6fd"/>
-    <rect x="16" y="-10" width="18" height="10" rx="3" fill="#bae6fd"/>
+  <!-- Objet 2 : Valise à Lévitation (415, 345) -->
+  <g transform="translate(415, 345)">
+    <rect x="-32" y="-40" width="64" height="80" rx="3" fill="#e0f2fe" stroke="#38bdf8" stroke-width="4"/>
+    <rect x="-16" y="-14" width="32" height="24" rx="4" fill="#eab308" stroke="#713f12" stroke-width="2.5"/>
   </g>
 
-  <!-- Objet 4 : Billet Algue Comestible (770, 500) -->
-  <g transform="translate(770, 500)">
-    <ellipse cx="0" cy="100" rx="44" ry="11" fill="#0f172a" opacity="0.22"/>
-    <rect x="-40" y="24" width="80" height="72" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-    <rect x="-29" y="-20" width="58" height="35" rx="6" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
-    <line x1="-14" y1="-8" x2="14" y2="-8" stroke="#14532d" stroke-width="3"/>
-    <line x1="-14" y1="2" x2="8" y2="2" stroke="#14532d" stroke-width="3"/>
+  <!-- Objet 4 : Socle Billet Algue (755, 405) -->
+  <g transform="translate(755, 405)">
+    <rect x="-26" y="18" width="52" height="62" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+    <rect x="-18" y="-12" width="36" height="22" rx="4" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>
   </g>
 
-  <!-- Objet 5 : Hublot Panoramique Marin (940, 410) -->
-  <g transform="translate(940, 410)">
-    <rect x="-42" y="24" width="84" height="72" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-    <circle cx="0" cy="-10" r="29" fill="#0ea5e9" stroke="#1e293b" stroke-width="5"/>
-    <path d="M -18 -6 Q 0 -18 18 -6" fill="none" stroke="#e0f2fe" stroke-width="3"/>
-    <circle cx="-8" cy="-15" r="3" fill="#e0f2fe"/>
+  <!-- Objet 5 : Hublot Marin (970, 315) -->
+  <g transform="translate(970, 315)">
+    <rect x="-28" y="-42" width="56" height="80" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+    <circle cx="0" cy="0" r="18" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2.5"/>
   </g>
 </svg>

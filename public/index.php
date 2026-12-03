@@ -15,6 +15,8 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Musée des Réussites de l'Humanité (2006-2046) — Nuit de l'Info 2026">
     <title>Musée des Réussites de l'Humanité (2006–2046)</title>
+    <link rel="stylesheet" href="assets/css/crossing.css">
+    <link rel="stylesheet" href="assets/css/product.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body
@@ -28,11 +30,33 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
             <span class="brand-badge" aria-hidden="true">2006–2046</span>
             <div class="brand-titles">
                 <h1 class="site-title" data-i18n="siteTitle">Musée des Réussites de l'Humanité</h1>
-                <p class="site-subtitle" data-i18n="siteSubtitle">Voyage temporel &amp; curiosités du futur</p>
+                <p class="site-subtitle" data-i18n="siteSubtitle">Visite virtuelle 3D · Défi Decathlon Caméléon</p>
             </div>
         </div>
 
         <nav class="header-actions" aria-label="Outils du musée" data-i18n-aria="headerActionsAria">
+            <button
+                type="button"
+                id="btn-open-decathlon"
+                class="btn btn-decathlon"
+                aria-haspopup="dialog"
+                aria-controls="decathlon-modal"
+            >
+                <span aria-hidden="true">⚡</span>
+                <span data-i18n="decathlonButton">Decathlon Caméléon</span>
+            </button>
+
+            <button
+                type="button"
+                id="btn-toggle-crossing"
+                class="btn btn-secondary"
+                aria-expanded="false"
+                aria-controls="traversee-slot"
+            >
+                <span aria-hidden="true">🚄</span>
+                <span data-i18n="crossingButton">Traversée</span>
+            </button>
+
             <button
                 type="button"
                 id="btn-comfort"
@@ -63,7 +87,7 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
                 aria-controls="museum-map-modal"
             >
                 <span aria-hidden="true">🗺️</span>
-                <span data-i18n="mapButton">Plan du musée</span>
+                <span data-i18n="mapButton">Plan</span>
             </button>
 
             <button
@@ -78,8 +102,16 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
         </nav>
     </header>
 
-    <!-- Emplacement prévu pour le module Traversée sous la Manche (Aeryn) -->
-    <div id="traversee-slot" class="traversee-slot" aria-live="polite"></div>
+    <!-- Panneau dépliable de la Traversée sous la Manche (Aeryn) -->
+    <section id="traversee-slot" class="traversee-slot" aria-live="polite" hidden>
+        <div class="traversee-inner">
+            <div id="crossing" class="crossing-widget"></div>
+            <button type="button" id="btn-open-quiz" class="btn btn-primary">
+                <span aria-hidden="true">🎲</span>
+                <span data-i18n="quizButton">Quiz de la traversée</span>
+            </button>
+        </div>
+    </section>
 
     <div class="breadcrumb-bar">
         <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane" data-i18n-aria="breadcrumbAria"></nav>
@@ -97,24 +129,80 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
     <main id="museum-stage" class="museum-stage" tabindex="-1">
         <section class="room-header" aria-labelledby="room-title">
             <div>
-                <p id="room-kicker" class="room-kicker" data-i18n="roomKicker">Exposition permanente · 2006–2046</p>
+                <p id="room-kicker" class="room-kicker" data-i18n="roomKicker">Visite virtuelle · Exposition 2006–2046</p>
                 <h2 id="room-title" class="room-title">Hall d'accueil</h2>
                 <p id="room-description" class="room-description"></p>
             </div>
             <p class="room-hint" data-i18n="roomHint">
-                Survolez ou cliquez sur une balise dorée pour inspecter l'œuvre, ou passez une porte.
+                Zoomez, explorez la galerie en 3D et cliquez sur les balises rouges pour lire ou écouter les œuvres.
             </p>
         </section>
 
+        <!-- Scène galerie virtuelle avec caméra dynamique (zoom & panoramique) -->
         <div class="room-viewport" id="room-viewport">
-            <div id="room-svg-container" class="room-svg-container" aria-hidden="true"></div>
-            <div id="room-hotspots" class="room-hotspots" role="group" aria-label="Objets et portes de la salle" data-i18n-aria="hotspotsAria"></div>
+            <div class="room-camera" id="room-camera">
+                <div id="room-svg-container" class="room-svg-container" aria-hidden="true"></div>
+                <div id="room-hotspots" class="room-hotspots" role="group" aria-label="Objets et portes de la salle" data-i18n-aria="hotspotsAria"></div>
+            </div>
+
+            <!-- Barre de contrôle visite virtuelle style Louvre -->
+            <div class="tour-hud" role="toolbar" aria-label="Contrôles de visite virtuelle" data-i18n-aria="tourHudAria">
+                <button type="button" id="hud-zoom-in" class="tour-hud-btn" title="Zoom +" aria-label="Zoom avant">+</button>
+                <button type="button" id="hud-zoom-out" class="tour-hud-btn" title="Zoom -" aria-label="Zoom arrière">−</button>
+                <button type="button" id="hud-pan-left" class="tour-hud-btn" title="Regarder à gauche" aria-label="Regarder à gauche">◀</button>
+                <button type="button" id="hud-pan-right" class="tour-hud-btn" title="Regarder à droite" aria-label="Regarder à droite">▶</button>
+                <button type="button" id="hud-reset" class="tour-hud-btn" title="Recentrer la vue" aria-label="Recentrer la vue">↺</button>
+                <button type="button" id="hud-audio" class="tour-hud-btn" title="Guide audio de la salle" aria-label="Guide audio de la salle">🔊</button>
+            </div>
         </div>
 
         <nav class="room-doors-bar" id="room-doors-bar" aria-label="Portes vers les autres salles" data-i18n-aria="doorsAria"></nav>
     </main>
 
-    <!-- Panneau / Modale du cartel d'un objet -->
+    <!-- Modale Défi Decathlon : Description Produit Caméléon (Niveaux 1 à 4) -->
+    <aside
+        id="decathlon-modal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="decathlon-modal-title"
+        hidden
+    >
+        <div class="decathlon-card">
+            <header class="cartel-header">
+                <div>
+                    <span class="brand-badge">DECATHLON · SMART DESCRIPTION</span>
+                    <h3 id="decathlon-modal-title" class="cartel-title" data-i18n="decathlonTitle">
+                        Vitrine Produit Caméléon (Niveaux 1 → 4)
+                    </h3>
+                </div>
+                <button
+                    type="button"
+                    id="btn-close-decathlon"
+                    class="btn-icon"
+                    aria-label="Fermer la vitrine Decathlon"
+                >
+                    ✕
+                </button>
+            </header>
+
+            <div class="decathlon-switcher" role="tablist" aria-label="Produits Decathlon">
+                <button type="button" class="btn btn-secondary decathlon-tab is-active" data-product-id="socks">
+                    🧦 <span data-i18n="tabSocks">Chaussettes RS 100</span>
+                </button>
+                <button type="button" class="btn btn-secondary decathlon-tab" data-product-id="bike">
+                    🚲 <span data-i18n="tabBike">Vélo Gravel Van Rysel</span>
+                </button>
+                <button type="button" class="btn btn-secondary decathlon-tab" data-product-id="socks-2046">
+                    ✨ <span data-i18n="tabSocks2046">Chaussettes 2046</span>
+                </button>
+            </div>
+
+            <div id="decathlon-product-root" class="decathlon-product-root"></div>
+        </div>
+    </aside>
+
+    <!-- Modale du cartel d'un objet -->
     <aside
         id="cartel-modal"
         class="modal-backdrop"
@@ -147,6 +235,12 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
             <div class="cartel-humor-box">
                 <span class="cartel-humor-label" data-i18n="humorLabel">Note du conservateur du futur</span>
                 <p id="cartel-humor" class="cartel-humor"></p>
+            </div>
+
+            <div id="cartel-decathlon-cta" class="cartel-decathlon-cta" hidden>
+                <button type="button" id="btn-launch-decathlon-from-cartel" class="btn btn-decathlon">
+                    ⚡ <span data-i18n="openDecathlonFromCartel">Ouvrir la fiche Caméléon interactive</span>
+                </button>
             </div>
 
             <footer class="cartel-footer">
@@ -190,7 +284,7 @@ $initialLang = in_array($requestedLang, ['fr', 'en'], true) ? $requestedLang : '
         </div>
     </aside>
 
-    <!-- Emplacement pour les toasts réseau / offline (Aeryn) -->
+    <!-- Emplacement pour les toasts réseau / offline -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
     <footer class="site-footer">

@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { renderProduct, suggestSize, suggestFrame } from '../../public/assets/js/products/renderer.js';
+import {
+  renderProduct,
+  suggestSize,
+  suggestFrame,
+  getAdaptedPitch,
+  filterReviews,
+} from '../../public/assets/js/products/renderer.js';
 import { setDict } from '../../public/assets/js/i18n.js';
 import mock from '../../public/assets/mock/products.mock.json' with { type: 'json' };
 
@@ -27,5 +33,18 @@ describe('renderer produit', () => {
   it('suggère pointure et taille de cadre', () => {
     expect(suggestSize(24)).toBe('39-42');
     expect(suggestFrame(180)).toBe('L');
+  });
+
+  it('adapte le discours selon le niveau sportif et filtre les avis', () => {
+    expect(getAdaptedPitch(mock[1].data, 'beginner')).toContain('12 vitesses');
+    expect(getAdaptedPitch(mock[1].data, 'expert')).toContain('6061');
+    expect(filterReviews(mock[1].data.reviews, 'terrain')).toHaveLength(1);
+    expect(filterReviews(mock[1].data.reviews, 'all')).toHaveLength(3);
+  });
+
+  it('active le mode lecture épurée', () => {
+    const html = renderProduct(mock[0], { interactive: true, cleanMode: true, profile: 'beginner' });
+    expect(html).toContain('product--clean');
+    expect(html).not.toContain('smart-reviews');
   });
 });

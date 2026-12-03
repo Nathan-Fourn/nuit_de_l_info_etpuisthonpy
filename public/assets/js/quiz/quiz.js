@@ -2,7 +2,7 @@ import { API } from '../config.js';
 import { t, getLang } from '../i18n.js';
 
 const esc = (s) =>
-  String(s).replace(
+  String(s ?? '').replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
   );
@@ -11,10 +11,22 @@ export function score(answers, questions) {
   return answers.filter((a, i) => a === questions[i]?.answer).length;
 }
 
+async function fetchQuizWithFallback(lang) {
+  try {
+    const apiRes = await fetch(`api/quiz.php?lang=${encodeURIComponent(lang)}`);
+    if (apiRes.ok) {
+      return await apiRes.json();
+    }
+  } catch {
+    // Repli propre sur le mock si PHP/MariaDB n'est pas configuré en local
+  }
+  const mockRes = await fetch(API.quiz(lang));
+  return mockRes.json();
+}
+
 export async function openQuiz() {
-  const res = await fetch(API.quiz(getLang()));
-  const all = await res.json();
   const lang = getLang();
+  const all = await fetchQuizWithFallback(lang);
   const questions = all.map((q) => ({
     question: q.question ?? q[`question_${lang}`],
     choices: q.choices ?? q[`choices_${lang}`],
