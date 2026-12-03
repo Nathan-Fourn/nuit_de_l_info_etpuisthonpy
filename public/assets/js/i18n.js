@@ -29,6 +29,9 @@ export function setDict(d, l = 'fr') {
 
 export function applyDom(root = document) {
   root.querySelectorAll('[data-i18n]').forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
+    const key = el.dataset.i18n;
+    if (key && Object.hasOwn(dict, key)) {
+      el.textContent = t(key);
+    }
   });
 }

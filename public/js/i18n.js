@@ -123,7 +123,7 @@ export function getLocalizedField(record, fieldBase, lang = "fr") {
 export async function loadExternalTranslations(lang, fetcher = fetch) {
     const safeLang = normalizeLang(lang);
     try {
-        const response = await fetcher(`data/${safeLang}.json`, { cache: "no-cache" });
+        const response = await fetcher(`assets/i18n/${safeLang}.json`, { cache: "no-cache" });
         if (!response.ok) {
             return loadedDictionaries[safeLang];
         }
@@ -144,21 +144,23 @@ export function applyDomTranslations(root, lang) {
     if (!root) {
         return;
     }
+    const safeLang = normalizeLang(lang);
+    const dict = loadedDictionaries[safeLang];
     if (typeof root.title === "string") {
-        root.title = getTranslation("pageTitle", lang);
+        root.title = getTranslation("pageTitle", safeLang);
     }
     const elements = root.querySelectorAll("[data-i18n]");
     for (const el of elements) {
         const key = el.getAttribute("data-i18n");
-        if (key) {
-            el.textContent = getTranslation(key, lang);
+        if (key && Object.hasOwn(dict, key)) {
+            el.textContent = dict[key];
         }
     }
     const ariaElements = root.querySelectorAll("[data-i18n-aria]");
     for (const el of ariaElements) {
         const key = el.getAttribute("data-i18n-aria");
-        if (key) {
-            el.setAttribute("aria-label", getTranslation(key, lang));
+        if (key && Object.hasOwn(dict, key)) {
+            el.setAttribute("aria-label", dict[key]);
         }
     }
 }
