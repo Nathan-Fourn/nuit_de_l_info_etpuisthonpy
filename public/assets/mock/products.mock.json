@@ -1,0 +1,32 @@
+[
+  {
+    "id": "socks",
+    "type": "socks",
+    "name_fr": "Chaussettes de sport Kiprun",
+    "name_en": "Kiprun sports socks",
+    "data": {
+      "tagline_fr": "Le confort invisible, kilomètre après kilomètre.",
+      "tagline_en": "Invisible comfort, mile after mile.",
+      "packs": [
+        { "label": "Lot de 3", "price": 9.99 },
+        { "label": "Lot de 6", "price": 17.99 }
+      ],
+      "resistance": 7
+    }
+  },
+  {
+    "id": "bike",
+    "type": "bike",
+    "name_fr": "Vélo Gravel Van Rysel",
+    "name_en": "Van Rysel Gravel bike",
+    "data": {
+      "price": 1499,
+      "geometry": { "Reach": "385 mm", "Stack": "575 mm", "Empattement": "1030 mm" },
+      "components": ["Cadre carbone", "Groupe 1x11", "Freins à disque hydrauliques"],
+      "workshop": "Montage en atelier sous 48 h",
+      "repair_fr": "Pièces détachées disponibles 10 ans, guide de réparation inclus.",
+      "repair_en": "Spare parts available for 10 years, repair guide included.",
+      "accessories": ["Casque", "Sacoche de cadre", "Kit de réparation crevaison"]
+    }
+  }
+]
