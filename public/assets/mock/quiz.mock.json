@@ -1,0 +1,23 @@
+[
+  {
+    "question_fr": "Combien de temps dure environ la traversée du tunnel sous la Manche en Shuttle ?",
+    "question_en": "How long does the Channel Tunnel Shuttle crossing take?",
+    "choices_fr": ["35 minutes", "3 heures", "5 minutes"],
+    "choices_en": ["35 minutes", "3 hours", "5 minutes"],
+    "answer": 0
+  },
+  {
+    "question_fr": "Comment dit-on « musée » en anglais ?",
+    "question_en": "What is « musée » in English?",
+    "choices_fr": ["Museum", "Musée-um", "Muzzy"],
+    "choices_en": ["Museum", "Musée-um", "Muzzy"],
+    "answer": 0
+  },
+  {
+    "question_fr": "Quel sport se pratique avec un vélo Gravel ?",
+    "question_en": "What do you ride a Gravel bike on?",
+    "choices_fr": ["Routes et chemins", "Uniquement la mer", "Un tapis roulant d'aéroport"],
+    "choices_en": ["Roads and trails", "Only the sea", "An airport walkway"],
+    "answer": 0
+  }
+]

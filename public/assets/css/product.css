@@ -1,0 +1,64 @@
+.product {
+  max-width: 60rem;
+  margin: auto;
+  padding: 1rem;
+}
+
+.product--simple {
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.product--simple .packs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.product--simple .pack {
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.product--tech {
+  font-family: ui-monospace, monospace;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.tech-grid section {
+  border: 1px solid var(--accent);
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.tech-grid table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tech-grid th {
+  text-align: left;
+}
+
+.cta {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.cta:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffb703;
+  outline-offset: 2px;
+}
