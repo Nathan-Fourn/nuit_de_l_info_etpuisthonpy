@@ -1,7 +1,18 @@
-const CACHE = 'etpuisthonpy-v1';
+const CACHE = 'etpuisthonpy-v2';
 const PRECACHE = [
   '/',
   '/offline.html',
+  '/css/style.css',
+  '/js/app.js',
+  '/js/api.js',
+  '/js/cartel.js',
+  '/js/i18n.js',
+  '/js/navigation.js',
+  '/data/mock-museum.json',
+  '/assets/rooms/hall.svg',
+  '/assets/rooms/embarquement.svg',
+  '/assets/rooms/sport.svg',
+  '/assets/rooms/automobile.svg',
   '/assets/css/crossing.css',
   '/assets/css/product.css',
   '/assets/i18n/fr.json',
@@ -65,16 +76,16 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Assets : cache d'abord
+  // Assets : réseau d'abord avec mise en cache, repli sur le cache hors ligne
   e.respondWith(
-    caches.match(req).then(
-      (r) =>
-        r ||
-        fetch(req).then((res) => {
+    fetch(req)
+      .then((res) => {
+        if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
-          return res;
-        })
-    )
+        }
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });

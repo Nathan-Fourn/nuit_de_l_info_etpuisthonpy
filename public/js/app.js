@@ -355,8 +355,6 @@ export async function initMuseumApp() {
     async function setLang(nextLang, { syncCrossing = true } = {}) {
         state.lang = normalizeLang(nextLang);
         await loadExternalTranslations(state.lang);
-        applyDomTranslations(document, state.lang);
-        updateLangButton();
         if (syncCrossing && !state.syncingLang) {
             state.syncingLang = true;
             try {
@@ -367,6 +365,8 @@ export async function initMuseumApp() {
                 state.syncingLang = false;
             }
         }
+        applyDomTranslations(document, state.lang);
+        updateLangButton();
         await renderRoom();
 
         if (!dom.decathlonModal.hidden) {
