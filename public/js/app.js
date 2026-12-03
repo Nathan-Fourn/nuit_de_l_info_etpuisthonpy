@@ -13,6 +13,7 @@ import {
     getItemsForRoom,
     renderBreadcrumb,
     renderDoorsBar,
+    renderMuseumBlueprint,
     renderMuseumMap,
     toPercentCoords
 } from "./navigation.js";
@@ -65,6 +66,8 @@ export async function initMuseumApp() {
         items: [],
         currentRoomSlug: initialRoom,
         lang: initialLang,
+        theme: "light",
+        comfort: false,
         trail: initialRoom === "hall" ? ["hall"] : ["hall", initialRoom],
         visitedItems: new Set()
     };
@@ -72,15 +75,22 @@ export async function initMuseumApp() {
     const dom = {
         breadcrumb: document.getElementById("breadcrumb"),
         roomCounter: document.getElementById("room-counter"),
+        globalProgressText: document.getElementById("global-progress-text"),
+        globalProgressFill: document.getElementById("global-progress-fill"),
         roomTitle: document.getElementById("room-title"),
         roomDesc: document.getElementById("room-description"),
+        viewport: document.getElementById("room-viewport"),
         svgContainer: document.getElementById("room-svg-container"),
         hotspots: document.getElementById("room-hotspots"),
         doorsBar: document.getElementById("room-doors-bar"),
         langBtn: document.getElementById("btn-toggle-lang"),
         langFlag: document.getElementById("lang-flag"),
         langLabel: document.getElementById("lang-label"),
+        comfortBtn: document.getElementById("btn-comfort"),
+        themeBtn: document.getElementById("btn-theme"),
+        themeIcon: document.getElementById("theme-icon"),
         mapModal: document.getElementById("museum-map-modal"),
+        mapBlueprint: document.getElementById("map-blueprint-wrap"),
         mapGrid: document.getElementById("museum-map-grid"),
         openMapBtn: document.getElementById("btn-open-map"),
         closeMapBtn: document.getElementById("btn-close-map")
@@ -91,6 +101,7 @@ export async function initMuseumApp() {
             modal: document.getElementById("cartel-modal"),
             year: document.getElementById("cartel-year"),
             category: document.getElementById("cartel-category"),
+            position: document.getElementById("cartel-position"),
             title: document.getElementById("cartel-title"),
             inventor: document.getElementById("cartel-inventor"),
             summary: document.getElementById("cartel-summary"),
@@ -107,16 +118,34 @@ export async function initMuseumApp() {
                     state.visitedItems.add(nextItem.id);
                     cartel.render(nextItem, state.lang, roomItems);
                     renderHotspots();
-                    updateCounter();
+                    updateCounters();
                 }
             }
         }
     );
 
-    function updateCounter() {
+    function updateCounters() {
         const roomItems = getItemsForRoom(state.items, state.currentRoomSlug);
         const visitedInRoom = roomItems.filter((item) => state.visitedItems.has(item.id)).length;
         dom.roomCounter.textContent = `${visitedInRoom} / ${roomItems.length} ${getTranslation("itemsObserved", state.lang)}`;
+
+        const totalItems = state.items.length;
+        const totalVisited = state.visitedItems.size;
+        const pct = totalItems > 0 ? Math.round((totalVisited / totalItems) * 100) : 0;
+        dom.globalProgressText.textContent = `${totalVisited} / ${totalItems} ${getTranslation("globalProgressSuffix", state.lang)}`;
+        dom.globalProgressFill.style.width = `${pct}%`;
+    }
+
+    function updateThemeButton() {
+        const isDark = state.theme === "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.body.classList.toggle("tunnel-dark", isDark);
+        dom.themeBtn.setAttribute("aria-pressed", String(isDark));
+        dom.themeIcon.textContent = isDark ? "☀️" : "🌙";
+        const labelSpan = dom.themeBtn.querySelector("[data-i18n]");
+        if (labelSpan) {
+            labelSpan.textContent = getTranslation(isDark ? "themeButtonDay" : "themeButton", state.lang);
+        }
     }
 
     function updateLangButton() {
@@ -128,6 +157,7 @@ export async function initMuseumApp() {
             getTranslation(state.lang === "fr" ? "toggleLangToEn" : "toggleLangToFr", state.lang)
         );
         dom.closeMapBtn.setAttribute("aria-label", getTranslation("closeMap", state.lang));
+        updateThemeButton();
     }
 
     function renderHotspots() {
@@ -139,26 +169,35 @@ export async function initMuseumApp() {
         dom.hotspots.replaceChildren();
 
         roomItems.forEach((item, index) => {
+            const visited = state.visitedItems.has(item.id);
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "hotspot hotspot--item";
-            if (state.visitedItems.has(item.id)) {
+            if (visited) {
                 btn.classList.add("is-visited");
             }
             const pos = toPercentCoords(item.x, item.y);
             btn.style.left = pos.left;
             btn.style.top = pos.top;
-            btn.textContent = String(index + 1);
+
+            const badgeText = document.createElement("span");
+            badgeText.textContent = visited ? "✓" : String(index + 1);
+            btn.appendChild(badgeText);
 
             const title = getLocalizedField(item, "title", state.lang);
+            const tooltip = document.createElement("span");
+            tooltip.className = "hotspot-tooltip";
+            tooltip.setAttribute("aria-hidden", "true");
+            tooltip.textContent = `${title} (${item.year})`;
+            btn.appendChild(tooltip);
+
             btn.setAttribute("aria-label", `${getTranslation("inspectPrefix", state.lang)} ${title}`);
-            btn.title = title;
 
             btn.addEventListener("click", () => {
                 state.visitedItems.add(item.id);
                 cartel.open(item, state.lang, roomItems, btn);
                 renderHotspots();
-                updateCounter();
+                updateCounters();
             });
             dom.hotspots.appendChild(btn);
         });
@@ -189,6 +228,31 @@ export async function initMuseumApp() {
         }
     }
 
+    function renderMapContents() {
+        const onSelect = (targetSlug) => {
+            closeMapModal();
+            goToRoom(targetSlug);
+        };
+        renderMuseumBlueprint(
+            dom.mapBlueprint,
+            state.rooms,
+            state.items,
+            state.visitedItems,
+            state.currentRoomSlug,
+            state.lang,
+            onSelect
+        );
+        renderMuseumMap(
+            dom.mapGrid,
+            state.rooms,
+            state.currentRoomSlug,
+            state.lang,
+            onSelect,
+            state.items,
+            state.visitedItems
+        );
+    }
+
     async function renderRoom() {
         const room = findRoomBySlug(state.rooms, state.currentRoomSlug);
         if (!room) {
@@ -203,19 +267,20 @@ export async function initMuseumApp() {
         const trail = buildBreadcrumbTrail(state.trail, state.rooms, state.lang);
         renderBreadcrumb(dom.breadcrumb, trail, goToRoom);
         renderDoorsBar(dom.doorsBar, room, state.lang, goToRoom);
-        renderMuseumMap(dom.mapGrid, state.rooms, room.slug, state.lang, (targetSlug) => {
-            closeMapModal();
-            goToRoom(targetSlug);
-        });
-
+        renderMapContents();
         renderHotspots();
-        updateCounter();
+        updateCounters();
 
+        dom.viewport.classList.add("is-transitioning");
         try {
             const svgEl = await fetchSvgDocument(room.svg);
             dom.svgContainer.replaceChildren(svgEl.cloneNode(true));
         } catch {
             dom.svgContainer.replaceChildren();
+        } finally {
+            window.requestAnimationFrame(() => {
+                dom.viewport.classList.remove("is-transitioning");
+            });
         }
     }
 
@@ -240,11 +305,13 @@ export async function initMuseumApp() {
         }
     }
 
+    function setTheme(nextTheme) {
+        state.theme = nextTheme === "dark" ? "dark" : "light";
+        updateThemeButton();
+    }
+
     function openMapModal() {
-        renderMuseumMap(dom.mapGrid, state.rooms, state.currentRoomSlug, state.lang, (targetSlug) => {
-            closeMapModal();
-            goToRoom(targetSlug);
-        });
+        renderMapContents();
         dom.mapModal.hidden = false;
         dom.closeMapBtn.focus();
     }
@@ -260,6 +327,14 @@ export async function initMuseumApp() {
     dom.langBtn.addEventListener("click", () => {
         setLang(state.lang === "fr" ? "en" : "fr");
     });
+    dom.comfortBtn.addEventListener("click", () => {
+        state.comfort = !state.comfort;
+        document.body.classList.toggle("comfort-mode", state.comfort);
+        dom.comfortBtn.setAttribute("aria-pressed", String(state.comfort));
+    });
+    dom.themeBtn.addEventListener("click", () => {
+        setTheme(state.theme === "dark" ? "light" : "dark");
+    });
     dom.openMapBtn.addEventListener("click", openMapModal);
     dom.closeMapBtn.addEventListener("click", closeMapModal);
     dom.mapModal.addEventListener("click", (event) => {
@@ -272,6 +347,12 @@ export async function initMuseumApp() {
         if (event.key === "Escape") {
             cartel.close();
             closeMapModal();
+        } else if (cartel.getActiveItem()) {
+            if (event.key === "ArrowLeft") {
+                cartel.cycle(-1);
+            } else if (event.key === "ArrowRight") {
+                cartel.cycle(1);
+            }
         }
     });
 
@@ -292,9 +373,12 @@ export async function initMuseumApp() {
     window.MuseumApp = {
         goToRoom,
         setLang,
+        setTheme,
         getState: () => ({
             currentRoomSlug: state.currentRoomSlug,
             lang: state.lang,
+            theme: state.theme,
+            comfort: state.comfort,
             visitedCount: state.visitedItems.size
         })
     };
