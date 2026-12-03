@@ -23,6 +23,10 @@ export function createCartelController(elements, callbacks) {
         activeItem = item;
         elements.year.textContent = String(item.year ?? "");
         elements.category.textContent = getLocalizedField(item, "category", lang);
+        if (elements.position && Array.isArray(roomItems) && roomItems.length > 0) {
+            const idx = roomItems.findIndex((entry) => entry.id === item.id);
+            elements.position.textContent = `${idx + 1} / ${roomItems.length}`;
+        }
         elements.title.textContent = getLocalizedField(item, "title", lang);
         elements.inventor.textContent = item.inventor ?? "";
         elements.summary.textContent = getLocalizedField(item, "summary", lang);
@@ -52,6 +56,12 @@ export function createCartelController(elements, callbacks) {
         }
     }
 
+    function cycle(direction) {
+        if (activeItem) {
+            callbacks.onCycle(direction, activeItem.id);
+        }
+    }
+
     function getActiveItem() {
         return activeItem;
     }
@@ -62,16 +72,8 @@ export function createCartelController(elements, callbacks) {
             close();
         }
     });
-    elements.prevBtn.addEventListener("click", () => {
-        if (activeItem) {
-            callbacks.onCycle(-1, activeItem.id);
-        }
-    });
-    elements.nextBtn.addEventListener("click", () => {
-        if (activeItem) {
-            callbacks.onCycle(1, activeItem.id);
-        }
-    });
+    elements.prevBtn.addEventListener("click", () => cycle(-1));
+    elements.nextBtn.addEventListener("click", () => cycle(1));
 
-    return { open, close, render, getActiveItem };
+    return { open, close, render, cycle, getActiveItem };
 }
