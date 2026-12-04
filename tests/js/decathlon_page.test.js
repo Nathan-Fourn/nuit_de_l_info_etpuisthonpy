@@ -105,8 +105,11 @@ describe('Vitrine Caméléon (jsdom)', () => {
   });
 
   it('montre plus de détails techniques en expert', () => {
+    click('button[data-profile="regulier"]');
+    const parts = document.querySelectorAll('.features details').length;
+    expect($('table.per-size')).toBeNull();
     click('button[data-profile="expert"]');
-    expect(document.querySelectorAll('.features details[open]').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('.features details').length).toBeGreaterThan(parts);
     expect($('table.per-size')).not.toBeNull();
     const d = $('.features details');
     d.open = false;

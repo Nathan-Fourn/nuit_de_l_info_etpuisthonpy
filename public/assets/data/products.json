@@ -92,22 +92,11 @@
       }
     ],
     "sports": [
-      "badminton",
-      "frescobol",
-      "padel",
-      "racquetball",
-      "speedball",
-      "squash",
-      "pickleball",
       "tennis",
-      "frontenis",
-      "chistera",
-      "pasaka",
-      "pelote à main nue",
-      "rebot",
-      "xare",
-      "pala gomme pleine",
-      "jokari"
+      "badminton",
+      "padel",
+      "squash",
+      "pickleball"
     ],
     "care": [
       "Ne pas nettoyer à sec.",
@@ -291,13 +280,6 @@
         ]
       },
       {
-        "name": "Volants de badminton",
-        "why": "Mêmes chaussettes, autre sport de raquette.",
-        "for": [
-          "badminton"
-        ]
-      },
-      {
         "name": "Chaussures de tennis à semelle claire",
         "why": "Les chaussettes ne remplacent pas un bon maintien de la cheville.",
         "for": [
@@ -365,7 +347,12 @@
       "abrasion": "usure par frottement",
       "tige": "la partie de la chaussette qui monte sur la jambe",
       "mi-mollet": "qui monte jusqu'au milieu du mollet"
-    }
+    },
+    "careShort": [
+      "En machine à 40 °C, programme délicat.",
+      "Sèche-linge possible, à basse température.",
+      "Ni repassage, ni javel."
+    ]
   },
   {
     "brand": "VAN RYSEL",
