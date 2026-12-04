@@ -1,14 +1,15 @@
 // Service Worker : met tout le musée en cache pour qu'il reste utilisable hors connexion.
 // Chemins relatifs à sw.js : fonctionne aussi dans un sous-dossier.
-const CACHE = 'etpuisthonpy-v6';
+const CACHE = 'etpuisthonpy-v7';
 const PRECACHE = [
   './',
   'index.html',
+  'decathlon.html',
   'offline.html',
   'assets/css/musee.css',
   'assets/css/scene.css',
   'assets/css/crossing.css',
-  'assets/css/product.css',
+  'assets/css/decathlon.css',
   'assets/data/museum.json',
   'assets/data/products.json',
   'assets/data/quiz.json',
@@ -32,7 +33,12 @@ const PRECACHE = [
   'assets/js/crossing/events.js',
   'assets/js/crossing/crossing.js',
   'assets/js/quiz/quiz.js',
-  'assets/js/products/renderer.js',
+  'assets/js/decathlon/page.js',
+  'assets/js/decathlon/coach.js',
+  'assets/js/decathlon/reviews.js',
+  'assets/js/decathlon/shared.js',
+  'assets/js/decathlon/quotidien.js',
+  'assets/js/decathlon/technique.js',
 ];
 
 self.addEventListener('install', (e) => {

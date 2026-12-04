@@ -7,13 +7,11 @@ import { initNetwork } from '../../public/assets/js/network.js';
 import { handleEvent } from '../../public/assets/js/crossing/events.js';
 import { initCrossing } from '../../public/assets/js/crossing/crossing.js';
 import { openQuiz, score } from '../../public/assets/js/quiz/quiz.js';
-import { mountProduct, suggestSize, suggestFrame } from '../../public/assets/js/products/renderer.js';
 import fr from '../../public/assets/i18n/fr.json' with { type: 'json' };
 import en from '../../public/assets/i18n/en.json' with { type: 'json' };
 import quizMock from '../../public/assets/data/quiz.json' with { type: 'json' };
-import productsMock from '../../public/assets/data/products.json' with { type: 'json' };
 
-describe('UI, Crossing, Quiz et Produits (jsdom)', () => {
+describe('UI, Crossing et Quiz (jsdom)', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     document.body.innerHTML = '';
@@ -26,7 +24,6 @@ describe('UI, Crossing, Quiz et Produits (jsdom)', () => {
       if (String(url).includes('/en.json')) return { json: async () => en };
       if (String(url).includes('/fr.json')) return { json: async () => fr };
       if (String(url).includes('quiz')) return { json: async () => quizMock };
-      if (String(url).includes('products')) return { json: async () => productsMock };
       return { json: async () => ({}) };
     });
   });
@@ -121,28 +118,5 @@ describe('UI, Crossing, Quiz et Produits (jsdom)', () => {
     expect(document.querySelector('#quiz-dialog').textContent).toContain('3 / 3');
     document.querySelector('#q-close').click();
     expect(HTMLDialogElement.prototype.close).toHaveBeenCalled();
-  });
-
-  it('monte les fiches produits et calcule toutes les tailles', async () => {
-    expect(suggestSize(20)).toBe('35-38');
-    expect(suggestSize(28)).toBe('43-46');
-    expect(suggestFrame(155)).toBe('S');
-    expect(suggestFrame(170)).toBe('M');
-    expect(suggestFrame(195)).toBe('XL');
-
-    const root = document.createElement('div');
-    await mountProduct('socks', root);
-    expect(root.dataset.type).toBe('socks');
-    const footInput = root.querySelector('#foot');
-    footInput.value = '24';
-    footInput.dispatchEvent(new Event('input'));
-    expect(root.querySelector('#size-out').textContent).toBe('39-42');
-
-    await mountProduct('bike', root);
-    expect(root.dataset.type).toBe('bike');
-    const heightInput = root.querySelector('#height');
-    heightInput.value = '180';
-    heightInput.dispatchEvent(new Event('input'));
-    expect(root.querySelector('#size-out').textContent).toBe('L');
   });
 });

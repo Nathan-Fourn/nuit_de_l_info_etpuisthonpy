@@ -3,7 +3,6 @@ import { getLang, loadLang, localized, normalizeLang, onLangChange, t } from "..
 import { initNetwork } from "../network.js";
 import { initCrossing } from "../crossing/crossing.js";
 import { openQuiz } from "../quiz/quiz.js";
-import { mountProduct } from "../products/renderer.js";
 import { loadMuseumData } from "./api.js";
 import { createCartelController, getAdjacentItem } from "./cartel.js";
 import { createModal } from "./modal.js";
@@ -44,8 +43,7 @@ async function start() {
         items: [],
         currentRoomSlug: room,
         trail: room === "hall" ? ["hall"] : ["hall", room],
-        visitedItems: new Set(),
-        activeProductId: "socks"
+        visitedItems: new Set()
     };
 
     const dom = {
@@ -71,25 +69,12 @@ async function start() {
         comfortBtn: $("btn-comfort")
     });
 
-    // --- Fenêtres : plan, Decathlon, cartel ---
+    // --- Fenêtres : plan, cartel ---
     const mapModal = createModal($("museum-map-modal"), {
         openButton: $("btn-open-map"),
         closeButton: $("btn-close-map"),
         onOpen: () => roomView.renderMap()
     });
-
-    const decathlonTabs = document.querySelectorAll(".decathlon-tab");
-    const showProduct = (id = state.activeProductId) => {
-        state.activeProductId = id;
-        decathlonTabs.forEach((tab) => tab.classList.toggle("is-active", tab.dataset.productId === id));
-        return mountProduct(id, $("decathlon-product-root"));
-    };
-    const decathlonModal = createModal($("decathlon-modal"), {
-        openButton: $("btn-open-decathlon"),
-        closeButton: $("btn-close-decathlon"),
-        onOpen: showProduct
-    });
-    decathlonTabs.forEach((tab) => tab.addEventListener("click", () => showProduct(tab.dataset.productId)));
 
     const cartel = createCartelController(
         {
@@ -119,17 +104,17 @@ async function start() {
             }
         }
     );
-    $("btn-launch-decathlon-from-cartel").addEventListener("click", () => {
-        const item = cartel.getActiveItem();
-        cartel.close();
-        decathlonModal.open(item?.decathlon_slug || "bike");
+    // La vitrine Caméléon est une page à part : on y va avec le bon produit.
+    const cameleonUrl = (item) => `decathlon.html?produit=${encodeURIComponent(item?.decathlon_slug ?? "chaussettes")}`;
+    $("btn-launch-decathlon-from-cartel").addEventListener("click", (e) => {
+        e.currentTarget.href = cameleonUrl(cartel.getActiveItem());
     });
 
     // --- Salle ---
     const roomView = createRoomView(dom, state, {
         goToRoom,
         openItem(item, roomItems, btn) {
-            if (item.decathlon_slug) decathlonModal.open(item.decathlon_slug);
+            if (item.decathlon_direct) location.href = cameleonUrl(item);
             else cartel.open(item, roomItems, btn);
         }
     });
@@ -169,7 +154,6 @@ async function start() {
         if (e.key === "Escape") {
             cartel.close();
             mapModal.close();
-            decathlonModal.close();
         } else if (cartel.getActiveItem() && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
             cartel.cycle(e.key === "ArrowLeft" ? -1 : 1);
         } else if (document.activeElement?.closest?.("#room-viewport")) {
@@ -186,7 +170,6 @@ async function start() {
         preferences.refresh();
         roomView.renderTexts();
         updateUrl(state.currentRoomSlug, lang);
-        if (decathlonModal.isOpen()) showProduct();
         const item = cartel.getActiveItem();
         if (item) cartel.render(item, roomView.currentItems());
     });

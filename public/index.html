@@ -6,7 +6,6 @@
     <meta name="description" content="Musée des Réussites de l'Humanité (2006-2046) — Nuit de l'Info 2026">
     <title>Musée des Réussites de l'Humanité (2006–2046)</title>
     <link rel="stylesheet" href="assets/css/crossing.css">
-    <link rel="stylesheet" href="assets/css/product.css">
     <link rel="stylesheet" href="assets/css/musee.css">
     <link rel="stylesheet" href="assets/css/scene.css">
 </head>
@@ -23,16 +22,10 @@
         </div>
 
         <nav class="header-actions" aria-label="Outils du musée" data-i18n-aria="headerActionsAria">
-            <button
-                type="button"
-                id="btn-open-decathlon"
-                class="btn btn-decathlon"
-                aria-haspopup="dialog"
-                aria-controls="decathlon-modal"
-            >
+            <a id="btn-open-decathlon" class="btn btn-decathlon" href="decathlon.html">
                 <span aria-hidden="true">⚡</span>
                 <span data-i18n="decathlonButton">Decathlon Caméléon</span>
-            </button>
+            </a>
 
             <button
                 type="button"
@@ -143,49 +136,6 @@
         <nav class="room-doors-bar" id="room-doors-bar" aria-label="Portes vers les autres salles" data-i18n-aria="doorsAria"></nav>
     </main>
 
-    <!-- Modale Défi Decathlon : Description Produit Caméléon (Niveaux 1 à 4) -->
-    <aside
-        id="decathlon-modal"
-        class="modal-backdrop"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="decathlon-modal-title"
-        hidden
-    >
-        <div class="decathlon-card">
-            <header class="cartel-header">
-                <div>
-                    <span class="brand-badge">DECATHLON · SMART DESCRIPTION</span>
-                    <h3 id="decathlon-modal-title" class="cartel-title" data-i18n="decathlonTitle">
-                        Vitrine Produit Caméléon (Niveaux 1 → 4)
-                    </h3>
-                </div>
-                <button
-                    type="button"
-                    id="btn-close-decathlon"
-                    class="btn-icon"
-                    aria-label="Fermer la vitrine Decathlon"
-                >
-                    ✕
-                </button>
-            </header>
-
-            <div class="decathlon-switcher" role="tablist" aria-label="Produits Decathlon">
-                <button type="button" class="btn btn-secondary decathlon-tab is-active" data-product-id="socks">
-                    🧦 <span data-i18n="tabSocks">Chaussettes RS 100</span>
-                </button>
-                <button type="button" class="btn btn-secondary decathlon-tab" data-product-id="bike">
-                    🚲 <span data-i18n="tabBike">Vélo Gravel Van Rysel</span>
-                </button>
-                <button type="button" class="btn btn-secondary decathlon-tab" data-product-id="socks-2046">
-                    ✨ <span data-i18n="tabSocks2046">Chaussettes 2046</span>
-                </button>
-            </div>
-
-            <div id="decathlon-product-root" class="decathlon-product-root"></div>
-        </div>
-    </aside>
-
     <!-- Modale du cartel d'un objet -->
     <aside
         id="cartel-modal"
@@ -223,9 +173,9 @@
             </div>
 
             <div id="cartel-decathlon-cta" class="cartel-decathlon-cta" hidden>
-                <button type="button" id="btn-launch-decathlon-from-cartel" class="btn btn-decathlon">
+                <a id="btn-launch-decathlon-from-cartel" class="btn btn-decathlon" href="decathlon.html">
                     ⚡ <span data-i18n="openDecathlonFromCartel">Ouvrir la fiche Caméléon interactive</span>
-                </button>
+                </a>
             </div>
 
             <footer class="cartel-footer">

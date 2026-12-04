@@ -360,7 +360,8 @@
         "w": 210,
         "h": 170,
         "frame": "white"
-      }
+      },
+      "decathlon_slug": "chaussettes"
     },
     {
       "id": 12,
@@ -381,7 +382,8 @@
         "w": 250,
         "h": 170,
         "frame": "white"
-      }
+      },
+      "decathlon_slug": "velo"
     },
     {
       "id": 13,
@@ -396,14 +398,15 @@
       "summary_en": "Open the full chameleon product experience: variable layout, smart size guide, audio synthesis, distraction-free reading, and skill-level adaptation.",
       "humor_fr": "Chaussettes à 3 € ou Gravel à 1150 € : chacun a enfin sa propre mise en scène.",
       "humor_en": "€3 socks or €1,150 gravel bike: every product finally gets the spotlight it deserves.",
-      "decathlon_slug": "bike",
+      "decathlon_slug": "chaussettes",
       "place": {
         "wall": "back",
         "at": 0.5,
         "w": 492,
         "h": 302,
         "frame": "screen"
-      }
+      },
+      "decathlon_direct": true
     },
     {
       "id": 14,
