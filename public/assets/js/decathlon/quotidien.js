@@ -17,9 +17,13 @@ function footSvg() {
       <path d="M130 30h70v22h-70z" fill="var(--accent)" opacity=".85"/>
       ${ZONES.map(
           (z) =>
-              `<path class="zone" data-zone="${z.id}" d="${z.path}" tabindex="0" role="button" aria-label="${esc(z.label)}"></path>`
+              `<path class="zone${z === ZONES[0] ? " is-on" : ""}" data-zone="${z.id}" d="${z.path}" tabindex="0" role="button" aria-label="${esc(z.label)}"></path>`
       ).join("")}
     </svg>`;
+}
+
+function zoneInfo(zone, p) {
+    return `<h3>${esc(zone.label)}</h3><p>${esc(p.benefits[zone.benefit].value)}</p>`;
 }
 
 export function renderQuotidien(p, state) {
@@ -36,7 +40,7 @@ export function renderQuotidien(p, state) {
         <span class="sticker">Lot de 3 paires</span>
       </div>
       <div class="hero-text">
-        <p class="kicker">${esc(p.brand)} · Essentiel du quotidien</p>
+        <p class="kicker">${esc(p.brand)}</p>
         <h1 id="pname" style="view-transition-name: pname">${esc(p.shortName)}</h1>
         <p class="pitch">${explain(p.pitch[prof], g, prof)}</p>
         <p class="rating">${stars(p.rating.score)} ${String(p.rating.score).replace(".", ",")} · ${p.rating.count.toLocaleString("fr-FR")} avis</p>
@@ -60,7 +64,7 @@ export function renderQuotidien(p, state) {
       <div class="size-quick">
         <label for="shoe">Je chausse du</label>
         <input id="shoe" type="number" inputmode="numeric" min="30" max="50" value="${esc(state.shoe ?? "")}" placeholder="41">
-        <p class="size-out" aria-live="polite">${size ? `👉 Prends le <strong>${size}</strong>` : "Tape ta pointure, on choisit pour toi."}</p>
+        <p class="size-out" aria-live="polite">${size ? `Prends le <strong>${size}</strong>` : "Ta taille s'affiche ici."}</p>
       </div>
       <ul class="sizes" aria-label="Tailles et disponibilités">
         ${model.sizes
@@ -77,9 +81,7 @@ export function renderQuotidien(p, state) {
       <h2 id="zones-title">Là où ça frotte, c'est renforcé</h2>
       <div class="zones-wrap">
         ${footSvg()}
-        <div class="zone-info" aria-live="polite">
-          <p class="hint">Touche une zone de la chaussette.</p>
-        </div>
+        <div class="zone-info" aria-live="polite">${zoneInfo(ZONES[0], p)}</div>
       </div>
     </section>
 
@@ -88,8 +90,7 @@ export function renderQuotidien(p, state) {
       <ul class="foryou">${p.forYou[prof].map((t) => `<li>${explain(t, g, prof)}</li>`).join("")}</ul>
       ${prof === "expert"
           ? `<dl class="specs">${p.traits.map((t) => `<dt>${esc(t.type)}</dt><dd>${esc(t.value)}</dd>`).join("")}
-             <dt>composition</dt><dd>${esc(model.composition)}</dd></dl>
-             <p class="fineprint">${esc(p.labTests)}</p>`
+             <dt>composition</dt><dd>${esc(model.composition)}</dd></dl>`
           : ""}
     </section>
 
@@ -97,24 +98,16 @@ export function renderQuotidien(p, state) {
       <h2 id="sports-title">Pour quels sports ?</h2>
       <ul class="chips static">${p.sports.map((s) => `<li class="chip">${esc(s)}</li>`).join("")}</ul>
       <h3>Ça va avec</h3>
-      ${accessoriesSection(p, state.sport ?? "tous")}
+      ${accessoriesSection(p)}
     </section>
 
     <section class="block secondary" aria-labelledby="eco-title">
-      <h2 id="eco-title">Impact et seconde vie</h2>
-      ${p.climate
-          ? `<p><strong>${String(p.climate.total).replace(".", ",")} kg CO₂e</strong> pour le lot, soit ${String(Math.round((p.climate.total / 3) * 100) / 100).replace(".", ",")} kg par paire.</p>
-        <div class="eco-bar" role="img" aria-label="Utilisation ${Math.round((p.climate.use / p.climate.total) * 100)} %, transport et fin de vie le reste">
-          <span style="flex:${p.climate.use}" class="use">lavages</span>
-          <span style="flex:${p.climate.total - p.climate.use - p.climate.transport - p.climate.endOfLife}" class="make">fabrication</span>
-          <span style="flex:${p.climate.transport + p.climate.endOfLife}" class="other">transport</span>
-        </div>`
-          : ""}
+      <h2 id="eco-title">Entretien et seconde vie</h2>
       <ul class="tips">
-        <li>${esc(p.maintenance)}</li>
-        ${p.care.map((c) => `<li>${esc(c)}</li>`).join("")}
-        <li>Usées ? Elles finissent en chiffon de ménage ou au point de collecte textile.</li>
+        ${p.careShort.map((c) => `<li>${esc(c)}</li>`).join("")}
+        <li>Usées ? Elles finissent en chiffon ou au point de collecte textile.</li>
       </ul>
+      ${p.climate ? `<p class="fineprint">Environ ${String(Math.round((p.climate.total / 3) * 100) / 100).replace(".", ",")} kg CO₂e par paire.</p>` : ""}
     </section>
 
     ${reviewsSection(p, prof, state.reviewTheme)}
@@ -132,9 +125,8 @@ export function bindQuotidien(root, p, state, { update, toast, signal }) {
     root.querySelectorAll(".zone").forEach((z) => {
         const show = () => {
             const zone = ZONES.find((x) => x.id === z.dataset.zone);
-            const b = p.benefits[zone.benefit];
             root.querySelectorAll(".zone").forEach((x) => x.classList.toggle("is-on", x === z));
-            info.innerHTML = `<h3>${esc(zone.label)}</h3><p>${esc(b.value)}</p><p class="fineprint">${esc(b.label)}</p>`;
+            info.innerHTML = zoneInfo(zone, p);
             signal("tech");
         };
         z.addEventListener("click", show);

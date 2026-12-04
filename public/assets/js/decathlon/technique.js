@@ -53,19 +53,14 @@ function gearChart(prof) {
           )
           .join("")}
     </ol>
-    <p class="fineprint">${prof === "debutant" ? "En haut : pour filer sur le plat. En bas : pour grimper sans forcer." : "Mètres parcourus par tour de pédale, plateau 40T, roue 700×45 ≈ 2,27 m (échelonnement 11-44 usuel)."}</p>`;
+    <p class="fineprint">${prof === "debutant" ? "En haut pour filer sur le plat, en bas pour grimper sans forcer." : "Mètres parcourus par tour de pédale."}</p>`;
 }
 
-function workshopSlots() {
-    const days = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
-    const today = new Date();
-    return Array.from({ length: 5 }, (_, i) => {
-        const d = new Date(today);
-        d.setDate(today.getDate() + i + 1);
-        const free = (d.getDate() * 7 + i) % 4; // créneaux simulés, stables pour une date donnée
-        return { label: `${days[(d.getDay() + 6) % 7] ?? "dim."} ${d.getDate()}`, free };
-    });
-}
+// Composants montrés à tous ; l'expert voit en plus la gamme, le pilotage, les roues et la position.
+/** « CADRE ALUMINIUM » → « Cadre aluminium » */
+const sentence = (t) => t.charAt(0) + t.slice(1).toLowerCase();
+
+const MAIN_PARTS = /CADRE|FOURCHE|TRANSMISSION|FREINAGE|PNEUS/;
 
 export function renderTechnique(p, state) {
     const prof = state.profile;
@@ -93,7 +88,7 @@ export function renderTechnique(p, state) {
         </div>
       </div>
       <div class="hero-text">
-        <p class="kicker">${esc(p.brand)} · Gravel · Niveau confirmé</p>
+        <p class="kicker">${esc(p.brand)} · Gravel</p>
         <h1 id="pname" style="view-transition-name: pname">${esc(p.shortName)}</h1>
         <p class="pitch">${explain(p.pitch[prof], g, prof)}</p>
         <p class="rating">${stars(p.rating.score)} ${String(p.rating.score).replace(".", ",")} · ${p.rating.count} avis</p>
@@ -108,7 +103,7 @@ export function renderTechnique(p, state) {
     </section>
 
     <section class="block" aria-labelledby="size-title">
-      <h2 id="size-title">01 · Taille et géométrie</h2>
+      <h2 id="size-title">Taille</h2>
       <div class="geo-wrap">
         <div>
           <label for="height">Votre taille</label>
@@ -116,11 +111,11 @@ export function renderTechnique(p, state) {
             <input id="height" type="range" min="150" max="200" value="${esc(state.height ?? 176)}" aria-describedby="height-out">
             <output id="height-out">${esc(state.height ?? 176)} cm</output>
           </div>
-          <p class="rec" aria-live="polite">${rec ? (rec.size ? `Taille conseillée : <strong>${rec.size}</strong>. ${esc(rec.reason)}` : esc(rec.reason)) : "Bougez le curseur : on vous conseille une taille."}</p>
+          <p class="rec" aria-live="polite">${rec ? (rec.size ? `Taille conseillée : <strong>${rec.size}</strong>. ${esc(rec.reason)}` : esc(rec.reason)) : "Réglez votre taille pour voir le cadre conseillé."}</p>
           <div class="size-tabs" role="radiogroup" aria-label="Taille affichée">
             ${SIZES.map((s) => `<button type="button" role="radio" data-size="${s}" aria-checked="${s === size}" class="${s === rec?.size ? "is-rec" : ""}">${s}</button>`).join("")}
           </div>
-          ${prof === "debutant"
+          ${prof !== "expert"
               ? ""
               : `<table class="per-size"><caption class="sr-only">Mesures par taille</caption>
             <thead><tr><th scope="col"></th>${SIZES.map((s) => `<th scope="col" class="${s === size ? "is-on" : ""}">${s}</th>`).join("")}</tr></thead>
@@ -133,13 +128,13 @@ export function renderTechnique(p, state) {
     </section>
 
     <section class="block" aria-labelledby="drive-title">
-      <h2 id="drive-title">02 · ${tu ? "Les vitesses, simplement" : "Transmission"}</h2>
+      <h2 id="drive-title">${tu ? "Les vitesses" : "Transmission"}</h2>
       <p>${explain(p.benefits[0].value, g, prof)}</p>
       ${gearChart(prof)}
     </section>
 
     <section class="block" aria-labelledby="terrain-title">
-      <h2 id="terrain-title">03 · Mise en situation</h2>
+      <h2 id="terrain-title">Votre terrain</h2>
       <div class="terrain">
         <div class="seg" role="radiogroup" aria-label="Terrain">
           ${Object.entries(TERRAINS).map(([k, t]) => `<button type="button" role="radio" data-terrain="${k}" aria-checked="${k === terrain}">${esc(t.label)}</button>`).join("")}
@@ -151,23 +146,24 @@ export function renderTechnique(p, state) {
         ${pressure
             ? `<div class="gauge" role="img" aria-label="Pression conseillée ${pressure.bar} bar">
           <div class="gauge-track"><span style="left:${((pressure.bar - 2.5) / 1) * 100}%"></span></div>
-          <p><strong>${String(pressure.bar).replace(".", ",")} bar</strong> · ${pressure.psi} psi <small>(plage officielle 2,5 – 3,5 bar)</small></p>
+          <p><strong>${String(pressure.bar).replace(".", ",")} bar</strong>${prof === "expert" ? ` · ${pressure.psi} psi` : ""}</p>
           <p>${esc(pressure.tip)}</p>
           ${pressure.overload ? `<p class="warn" role="alert">${esc(pressure.overload)}</p>` : ""}
         </div>`
             : ""}
-        <h3>Accessoires conseillés pour « ${esc(TERRAINS[terrain].label)} »</h3>
+        <h3>Utile sur ce terrain</h3>
         ${accessoriesSection(p, terrain)}
       </div>
     </section>
 
     <section class="block" aria-labelledby="comp-title">
-      <h2 id="comp-title">04 · ${tu ? "Comment il est fait" : "Composants"}</h2>
+      <h2 id="comp-title">${tu ? "Comment il est fait" : "Composants"}</h2>
       <div class="features">
         ${p.features
             .filter((f) => !/TAILLE|POIDS|PETITES|ENTRETIEN|PROTECTION/.test(f.title))
+            .filter((f) => prof === "expert" || MAIN_PARTS.test(f.title))
             .map(
-                (f) => `<details ${prof === "expert" ? "open" : ""}><summary>${esc(f.title.toLowerCase())}</summary>
+                (f) => `<details><summary>${esc(sentence(f.title))}</summary>
               <p>${explain(tu ? f.text.split(/(?<=\.)\s/)[0] : f.text, g, prof).replace(/\n/g, "<br>")}</p></details>`
             )
             .join("")}
@@ -175,27 +171,21 @@ export function renderTechnique(p, state) {
     </section>
 
     <section class="block secondary" aria-labelledby="shop-title">
-      <h2 id="shop-title">05 · Atelier et seconde vie</h2>
+      <h2 id="shop-title">Garantie et entretien</h2>
       <div class="cols">
         <div>
           <h3>Garantie</h3>
           <p>${esc(p.guarantee.details)}</p>
-          <h3>Dans la boîte</h3>
-          <ul class="tips">${p.inTheBox.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         </div>
         <div>
-          <h3>Entretien après chaque sortie</h3>
+          <h3>Après chaque sortie</h3>
           <ul class="check">
             <li><label><input type="checkbox"> Nettoyer sans jet haute pression</label></li>
-            <li><label><input type="checkbox"> Essuyer, puis lubrifier la transmission</label></li>
-            <li><label><input type="checkbox"> Vérifier la pression des pneus</label></li>
-            <li><label><input type="checkbox"> Tester les freins</label></li>
+            <li><label><input type="checkbox"> Lubrifier la chaîne</label></li>
+            <li><label><input type="checkbox"> Vérifier pneus et freins</label></li>
           </ul>
-          <h3>Créneaux atelier <small>(simulation)</small></h3>
-          <ul class="slots">${workshopSlots().map((s) => `<li class="${s.free ? "" : "is-full"}"><b>${s.label}</b><span>${s.free ? `${s.free} libre${s.free > 1 ? "s" : ""}` : "complet"}</span></li>`).join("")}</ul>
         </div>
       </div>
-      <p class="fineprint">${esc(p.usageRestriction ?? "")}</p>
     </section>
 
     ${reviewsSection(p, prof, state.reviewTheme)}

@@ -35,13 +35,6 @@
         ]
       },
       {
-        "name": "Volants de badminton",
-        "why": "Mêmes chaussettes, autre sport de raquette.",
-        "for": [
-          "badminton"
-        ]
-      },
-      {
         "name": "Chaussures de tennis à semelle claire",
         "why": "Les chaussettes ne remplacent pas un bon maintien de la cheville.",
         "for": [
@@ -109,7 +102,19 @@
       "abrasion": "usure par frottement",
       "tige": "la partie de la chaussette qui monte sur la jambe",
       "mi-mollet": "qui monte jusqu'au milieu du mollet"
-    }
+    },
+    "sports": [
+      "tennis",
+      "badminton",
+      "padel",
+      "squash",
+      "pickleball"
+    ],
+    "careShort": [
+      "En machine à 40 °C, programme délicat.",
+      "Sèche-linge possible, à basse température.",
+      "Ni repassage, ni javel."
+    ]
   },
   "velo": {
     "slug": "velo",
@@ -138,6 +143,7 @@
       ]
     },
     "glossary": {
+      "6061": "un alliage d'aluminium léger et solide",
       "gravel": "vélo fait pour la route et les chemins de terre",
       "bikepacking": "voyage à vélo avec des sacoches fixées sur le vélo",
       "mono plateau": "un seul engrenage à l'avant : un seul levier pour changer de vitesse",
@@ -159,7 +165,6 @@
       "centerlock": "système de fixation du disque de frein",
       "axe traversant": "axe qui traverse la roue pour la fixer solidement",
       "manivelle": "le bras qui porte la pédale",
-      "6061": "un alliage d'aluminium léger et solide",
       "dérailleur": "la pièce qui fait passer la chaîne d'un pignon à l'autre",
       "braquets": "les combinaisons de vitesses",
       "développement": "la distance parcourue pour un tour de pédale"

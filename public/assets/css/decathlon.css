@@ -597,27 +597,6 @@ body[data-template="quotidien"] .price .big {
     color: var(--muted);
 }
 
-.eco-bar {
-    display: flex;
-    height: 30px;
-    border-radius: 999px;
-    overflow: hidden;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #fff;
-}
-
-.eco-bar span {
-    display: grid;
-    place-items: center;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.eco-bar .use { background: #2a9d8f; }
-.eco-bar .make { background: #3643ba; }
-.eco-bar .other { background: #e76f51; }
-
 .tips,
 .check {
     padding-left: 1.2rem;
@@ -812,7 +791,6 @@ output {
 .features summary {
     cursor: pointer;
     font-weight: 700;
-    text-transform: capitalize;
 }
 
 .cols {
@@ -821,47 +799,16 @@ output {
     gap: 1.5rem;
 }
 
-.slots {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-    padding: 0;
-    list-style: none;
-}
-
-.slots li {
-    padding: 0.5rem;
-    text-align: center;
-    border: 1px solid var(--line);
-    font: 600 0.78rem var(--mono);
-}
-
-.slots span {
-    display: block;
-    color: var(--accent);
-}
-
-.slots .is-full span {
-    color: var(--muted);
-}
-
 /* ---------- Avis & question ---------- */
 .rv-score {
     margin: 0 0 0.5rem;
 }
 
-.rv-summary {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    padding: 0;
-    list-style: none;
-    font-size: 0.88rem;
+.rv-count {
+    margin-left: 0.3rem;
+    font-size: 0.8em;
+    opacity: 0.65;
 }
-
-.rv-summary .pos { color: #16a34a; }
-.rv-summary .neg { color: #dc2626; }
-body[data-template="technique"] .rv-summary .pos { color: var(--accent); }
 
 .rv-list {
     display: grid;
@@ -884,13 +831,6 @@ body[data-template="technique"] .rv-summary .pos { color: var(--accent); }
 
 .rv--critical {
     border-left: 4px solid #f97316;
-}
-
-.rv-tags span {
-    display: inline-block;
-    margin-right: 0.3rem;
-    font-size: 0.72rem;
-    color: var(--muted);
 }
 
 .ask-form {
@@ -949,12 +889,7 @@ body[data-template="technique"] .rv-summary .pos { color: var(--accent); }
 body.a11y-clean .secondary,
 body.a11y-clean .thumbs,
 body.a11y-clean .sticker,
-body.a11y-clean .rv-tags,
-body.a11y-clean .geo-grid {
-    display: none;
-}
-
-body.a11y-clean main {
+body.a11y-clean body.a11y-clean main {
     max-width: 760px;
 }
 
@@ -1009,13 +944,15 @@ body.a11y-contrast {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .switch span,
-    .a11y-bar span {
-        display: none;
+    /* Sur téléphone, la barre ne reste pas collée en haut : elle prendrait trop de place. */
+    .topbar {
+        position: static;
     }
 
-    .slots {
-        grid-template-columns: repeat(3, 1fr);
+    .switch button,
+    .a11y-bar button {
+        font-size: 0.82rem;
+        padding-inline: 0.6rem;
     }
 }
 
