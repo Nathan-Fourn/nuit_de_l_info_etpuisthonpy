@@ -1,6 +1,6 @@
 // Service Worker : met tout le musée en cache pour qu'il reste utilisable hors connexion.
 // Chemins relatifs à sw.js : fonctionne aussi dans un sous-dossier.
-const CACHE = 'etpuisthonpy-v8';
+const CACHE = 'etpuisthonpy-v9';
 const PRECACHE = [
   './',
   'index.html',

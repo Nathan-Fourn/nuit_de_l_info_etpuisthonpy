@@ -455,6 +455,20 @@ body[data-template="quotidien"] .price .big {
     margin-left: auto;
 }
 
+/* Lot épuisé partout : on peut le regarder, mais on voit tout de suite qu'il manque. */
+.swatch.is-out {
+    opacity: 0.55;
+}
+
+.swatch.is-out b {
+    font-weight: 600;
+}
+
+.btn-main:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .swatch[aria-checked="true"] {
     border-color: var(--accent);
     background: #eef0ff;

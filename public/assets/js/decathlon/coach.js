@@ -11,6 +11,9 @@ export const PROFILES = {
 export const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+/** Prix à la française : 1 149,99 € (espace des milliers, virgule). */
+export const euro = (n) => `${Number(n).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
@@ -185,10 +188,14 @@ export function answer(question, product) {
         return { text: product.maintenance, source: "Conseils d'entretien" };
     }
     if (/prix|cher|coute|coûte|euro|€/.test(q)) {
-        const prices = product.models.flatMap((m) => m.sizes.map((s) => s.price));
+        // Seulement ce qu'on peut acheter : un lot épuisé ne compte pas dans « dès … ».
+        const sold = product.models.flatMap((m) => m.sizes.filter((s) => s.available).map((s) => s.price));
+        const prices = sold.length ? sold : product.models.flatMap((m) => m.sizes.map((s) => s.price));
         const min = Math.min(...prices);
+        const max = Math.max(...prices);
+        if (isBike) return { text: min === max ? `${euro(min)}, le même prix dans toutes les tailles.` : `De ${euro(min)} à ${euro(max)} selon la taille.`, source: "Prix" };
         return {
-            text: isBike ? `${min.toFixed(2).replace(".", ",")} € dans toutes les tailles.` : `De ${min} € à ${Math.max(...prices)} € le lot de 3, soit dès ${pricePerPair(min).toString().replace(".", ",")} € la paire.`,
+            text: `${min === max ? euro(min) : `De ${euro(min)} à ${euro(max)}`} le lot de 3, soit dès ${euro(pricePerPair(min))} la paire.`,
             source: "Prix"
         };
     }

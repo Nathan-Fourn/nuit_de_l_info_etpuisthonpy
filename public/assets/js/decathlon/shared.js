@@ -1,8 +1,8 @@
 // Blocs communs aux deux gabarits : photos, avis, accessoires, question au produit.
-import { answer, esc } from "./coach.js";
+import { answer, esc, euro } from "./coach.js";
 import { rankReviews, summarize } from "./reviews.js";
 
-export const euro = (n) => `${Number(n).toFixed(2).replace(".", ",")} €`;
+export { euro }; // les gabarits prennent le format des prix ici
 export const stars = (score) => {
     const full = Math.round(score);
     return `<span class="stars" aria-hidden="true">${"★".repeat(full)}${"☆".repeat(5 - full)}</span>`;
@@ -53,7 +53,7 @@ export function reviewsSection(product, profile, theme = "all") {
             .map(
                 (r) => `<li class="rv ${r.rating <= 3 ? "rv--critical" : ""}">
             <p class="rv-head"><strong>${esc(r.author)}</strong> ${stars(r.rating)} <span class="sr-only">${r.rating} sur 5</span></p>
-            <p>${esc(r.text)}</p>
+            <p>${esc(r.text)}</p>
           </li>`
             )
             .join("")}
