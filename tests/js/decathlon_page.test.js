@@ -27,17 +27,34 @@ describe('Vitrine Caméléon (jsdom)', () => {
   it('affiche les chaussettes en gabarit quotidien', () => {
     expect(document.body.dataset.template).toBe('quotidien');
     expect($('#pname').textContent).toBe('Chaussettes RS 100');
-    expect($('.price').textContent).toContain('1,00 €');
+    // Le lot noir à 3 € est épuisé : la page part du premier lot disponible (blanc, 3,79 €).
+    expect($('[data-model="1"]').getAttribute('aria-checked')).toBe('true');
+    expect($('.price').textContent).toContain('1,26 €');
+    expect($('.price').textContent).toContain('3,79 €');
+    expect($('[data-cart]').textContent).toContain('3,79 €');
+    expect($('[data-model="0"]').textContent).toContain('Épuisé');
   });
 
-  it('choisit la taille depuis la pointure, la couleur et les zones', () => {
+  it('garde un seul prix, cohérent avec la couleur et la taille', () => {
     const shoe = $('#shoe');
     shoe.value = '44';
     shoe.dispatchEvent(new Event('change'));
     expect($('.size-out').textContent).toContain('43/46');
     expect(document.activeElement).toBe($('#shoe')); // le focus reste au même endroit
+    // Blanc en 43/46 : épuisé, on ne peut pas l'ajouter au panier.
+    expect($('[data-cart]')).toBeNull();
+    expect($('.btn-main[disabled]').textContent).toContain('dans cette taille');
+    click('[data-model="2"]');
+    expect($('[data-model="2"]').getAttribute('aria-checked')).toBe('true');
+    expect($('.price').textContent).toContain('1,33 €');
+    expect($('[data-cart]').textContent).toContain('3,99 €');
+  });
+
+  it('choisit la taille, la couleur et montre les zones', () => {
     click('[data-model="0"]');
     expect($('[data-model="0"]').getAttribute('aria-checked')).toBe('true');
+    expect($('[data-cart]')).toBeNull(); // lot noir épuisé partout
+    click('[data-model="2"]');
     const zone = $('.zone[data-zone="pointe"]');
     zone.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     expect($('.zone-info').textContent).toContain('Pointe renforcée');

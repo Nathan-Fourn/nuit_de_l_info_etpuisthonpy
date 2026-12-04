@@ -126,7 +126,10 @@ describe('coach : questions au produit', () => {
     expect(answer('pointure 41', socks).text).toContain('39/42');
     expect(answer('quelle taille ?', socks).text).toContain('35/38');
     expect(answer('comment les laver ?', socks).source).toBe("Conseils d'entretien");
-    expect(answer('combien ça coûte ?', socks).text).toContain('la paire');
+    // Le lot épuisé à 3 € ne compte pas : « dès 1,26 € », pas « dès 1 € ».
+    expect(answer('combien ça coûte ?', socks).text).toBe('De 3,79 € à 3,99 € le lot de 3, soit dès 1,26 € la paire.');
+    // Espace des milliers : le navigateur met une espace fine insécable, on la ramène à une espace simple.
+    expect(answer('prix ?', bike).text.replace(/\s/g, ' ')).toBe('1 149,99 €, le même prix dans toutes les tailles.');
     expect(answer('pour le tennis ?', socks).source).toBe('Sports');
     expect(answer('poids ?', socks).text).toContain('lot');
   });

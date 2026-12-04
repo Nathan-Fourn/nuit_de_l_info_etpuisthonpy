@@ -22,16 +22,23 @@ function footSvg() {
     </svg>`;
 }
 
+const inStock = (m) => m.sizes.some((s) => s.available);
+
 function zoneInfo(zone, p) {
     return `<h3>${esc(zone.label)}</h3><p>${esc(p.benefits[zone.benefit].value)}</p>`;
 }
 
 export function renderQuotidien(p, state) {
-    const model = p.models[state.model ?? 1] ?? p.models[0];
-    const minPrice = Math.min(...p.models.map((m) => m.sizes[0].price));
+    // Par défaut : la première couleur disponible (un lot épuisé partout ne doit pas donner le prix affiché).
+    const firstInStock = Math.max(0, p.models.findIndex(inStock));
+    const model = p.models[state.model ?? firstInStock] ?? p.models[0];
     const prof = state.profile;
     const g = p.glossary ?? {};
     const size = state.shoe ? socksSize(state.shoe, model.sizes.map((s) => s.size)) : null;
+    // Un seul prix sur toute la page : celui du lot choisi (et de la taille, si on la connaît).
+    const sku = model.sizes.find((s) => s.size === size);
+    const price = sku?.price ?? model.sizes[0].price;
+    const canBuy = sku ? sku.available : inStock(model);
 
     return `
     <section class="hero" aria-labelledby="pname">
@@ -44,7 +51,7 @@ export function renderQuotidien(p, state) {
         <h1 id="pname" style="view-transition-name: pname">${esc(p.shortName)}</h1>
         <p class="pitch">${explain(p.pitch[prof], g, prof)}</p>
         <p class="rating">${stars(p.rating.score)} ${String(p.rating.score).replace(".", ",")} · ${p.rating.count.toLocaleString("fr-FR")} avis</p>
-        <p class="price"><span class="big">${euro(pricePerPair(minPrice))}</span> la paire<small>dès ${euro(minPrice)} le lot de 3</small></p>
+        <p class="price"><span class="big">${euro(pricePerPair(price))}</span> la paire<small>${euro(price)} le lot de 3</small></p>
       </div>
     </section>
 
@@ -53,9 +60,9 @@ export function renderQuotidien(p, state) {
       <div class="swatches" role="radiogroup" aria-label="Couleur du lot">
         ${p.models
             .map(
-                (m, i) => `<button type="button" role="radio" class="swatch" data-model="${i}" aria-checked="${m === model}">
+                (m, i) => `<button type="button" role="radio" class="swatch ${inStock(m) ? "" : "is-out"}" data-model="${i}" aria-checked="${m === model}">
               <span class="dot" style="background:${esc(m.hex)}"></span>
-              <span>${esc(m.color)}</span><b>${euro(m.sizes[0].price)}</b></button>`
+              <span>${esc(m.color)}</span><b>${inStock(m) ? euro(m.sizes[0].price) : "Épuisé"}</b></button>`
             )
             .join("")}
       </div>
@@ -74,7 +81,9 @@ export function renderQuotidien(p, state) {
             )
             .join("")}
       </ul>
-      <button type="button" class="btn-main" data-cart>Ajouter au panier · ${euro(model.sizes[0].price)}</button>
+      ${canBuy
+          ? `<button type="button" class="btn-main" data-cart>Ajouter au panier ${euro(price)}</button>`
+          : `<button type="button" class="btn-main" disabled>Épuisé${sku ? " dans cette taille" : ""}</button>`}
     </section>
 
     <section class="block" aria-labelledby="zones-title">
