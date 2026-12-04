@@ -1,4 +1,5 @@
 import { localized, t } from "../i18n.js";
+import { artworkSvg } from "./artworks.js";
 
 export function getAdjacentItem(items, currentItemId, direction) {
     if (!Array.isArray(items) || items.length === 0) {
@@ -27,6 +28,7 @@ export function createCartelController(elements, callbacks) {
             const idx = roomItems.findIndex((entry) => entry.id === item.id);
             elements.position.textContent = `${idx + 1} / ${roomItems.length}`;
         }
+        if (elements.art) elements.art.innerHTML = artworkSvg(item.id);
         elements.title.textContent = localized(item, "title");
         elements.inventor.textContent = item.inventor ?? "";
         elements.summary.textContent = localized(item, "summary");
