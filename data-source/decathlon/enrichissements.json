@@ -1,0 +1,277 @@
+{
+  "_note": "Ajouts de l'équipe aux JSON officiels (chaussettes.json, velo.json). Les avis sont des exemples rédigés pour la démo : les fichiers officiels ne contiennent que la note moyenne.",
+  "chaussettes": {
+    "slug": "chaussettes",
+    "template": "quotidien",
+    "shortName": "Chaussettes RS 100",
+    "pitch": {
+      "debutant": "Des chaussettes douces en coton, renforcées là où ça frotte : tu commences le sport sans ampoules.",
+      "regulier": "Coton majoritaire, bouclettes sous le pied, talon et pointe renforcés : le bon réflexe pour 2 à 3 séances par semaine.",
+      "expert": "79 % coton, 18 % polyester, 2 % polyamide, 1 % élasthanne. Bouclette sous talon, orteils et plante ; tige mi-mollet ; tests abrasion, UV et lavages répétés."
+    },
+    "forYou": {
+      "debutant": [
+        "Pas d'ampoules : le coton absorbe la transpiration.",
+        "Ça tient en place : la chaussette épouse le pied.",
+        "3 paires pour quelques euros : tu peux en changer à chaque séance."
+      ],
+      "regulier": [
+        "Les zones qui s'usent en premier (talon, pointe) sont renforcées.",
+        "Moins d'échauffements grâce aux bouclettes aux appuis.",
+        "Lavage en programme délicat, séchage rapide."
+      ],
+      "expert": [
+        "Composition majoritairement coton : confort > évacuation de la sueur, à réserver aux intensités faibles.",
+        "Bouclette localisée : amorti et résistance à l'abrasion aux zones d'appui.",
+        "Validées en labo : toxicologie, UV, abrasion, vieillissement accéléré, lavages répétés."
+      ]
+    },
+    "accessories": [
+      {
+        "name": "Balles de tennis (tube de 4)",
+        "why": "Tu débutes le tennis : des balles adaptées à l'entraînement.",
+        "for": [
+          "tennis"
+        ]
+      },
+      {
+        "name": "Volants de badminton",
+        "why": "Mêmes chaussettes, autre sport de raquette.",
+        "for": [
+          "badminton"
+        ]
+      },
+      {
+        "name": "Chaussures de tennis à semelle claire",
+        "why": "Les chaussettes ne remplacent pas un bon maintien de la cheville.",
+        "for": [
+          "tennis",
+          "padel",
+          "squash"
+        ]
+      },
+      {
+        "name": "Sac de sport avec poche à chaussures",
+        "why": "Pour séparer les affaires sales des propres.",
+        "for": [
+          "tous"
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Camille",
+        "rating": 5,
+        "text": "Très confortables et pas chères, je les mets pour le tennis deux fois par semaine."
+      },
+      {
+        "author": "Yanis",
+        "rating": 5,
+        "text": "Après une quarantaine de lavages, le talon et la bouclette tiennent toujours."
+      },
+      {
+        "author": "Lina",
+        "rating": 4,
+        "text": "Aucune ampoule même après deux heures de badminton. Un peu chaudes en été."
+      },
+      {
+        "author": "Marc",
+        "rating": 3,
+        "text": "Bon rapport qualité prix mais le coton garde l'humidité quand on transpire beaucoup."
+      },
+      {
+        "author": "Sofia",
+        "rating": 5,
+        "text": "Parfaites pour débuter, la taille 39/42 tombe pile."
+      },
+      {
+        "author": "Hugo",
+        "rating": 4,
+        "text": "Elastique solide, elles ne glissent pas dans la chaussure pendant le padel."
+      },
+      {
+        "author": "Inès",
+        "rating": 2,
+        "text": "Trouées à la pointe au bout de quelques mois de squash intensif."
+      },
+      {
+        "author": "Paul",
+        "rating": 5,
+        "text": "Le blanc reste blanc, lavées en programme délicat comme conseillé."
+      }
+    ],
+    "glossary": {
+      "bouclettes": "petites boucles de fil qui forment un coussin moelleux",
+      "bouclette": "petites boucles de fil qui forment un coussin moelleux",
+      "élasthanne": "fibre très élastique, comme dans un legging",
+      "polyamide": "fibre synthétique très solide (nylon)",
+      "polyester": "fibre synthétique qui sèche vite",
+      "abrasion": "usure par frottement",
+      "tige": "la partie de la chaussette qui monte sur la jambe",
+      "mi-mollet": "qui monte jusqu'au milieu du mollet"
+    }
+  },
+  "velo": {
+    "slug": "velo",
+    "template": "technique",
+    "shortName": "Gravel GRVL AF",
+    "pitch": {
+      "debutant": "Un vélo pour rouler sur la route comme sur les chemins de terre. Un seul levier pour changer de vitesse, des freins puissants même sous la pluie, et des pneus larges qui rassurent.",
+      "regulier": "Le compagnon des sorties gravel régulières et des premières aventures en bikepacking : 12 vitesses, pneus de 45 mm, freins à disque hydrauliques, 10,88 kg en M.",
+      "expert": "Cadre alu 6061 double épaisseur, fourche carbone à pivot alu, SRAM Apex 1x12 (40T, 11-44T), freins hydrauliques Apex D1 160 mm, roues alu 27 mm internes tubeless ready, Hutchinson Touareg 700x45C, passage jusqu'à 50 mm."
+    },
+    "forYou": {
+      "debutant": [
+        "Impossible de se tromper de vitesse : un seul plateau, un seul levier.",
+        "Les freins à disque freinent fort même mouillés.",
+        "Les pneus larges absorbent les cailloux et les trous."
+      ],
+      "regulier": [
+        "Inserts sur la fourche pour sacoches et porte-bidons : prêt pour le bikepacking.",
+        "Compatible garde-boue et porte-bagages pour rouler toute l'année.",
+        "Livré avec éclairage, sonnette et clé dynamométrique."
+      ],
+      "expert": [
+        "Plage de braquets 40x11 à 40x44 : développement d’environ 8,2 m à 2,1 m par tour de pédale (roue 700x45 ≈ 2,27 m).",
+        "Pneus montés chambre, passage tubeless avec valves 8551979 et liquide 8363393.",
+        "Cintre flare 16°, reach 70 mm, drop 130 mm ; potence ±7°."
+      ]
+    },
+    "glossary": {
+      "gravel": "vélo fait pour la route et les chemins de terre",
+      "bikepacking": "voyage à vélo avec des sacoches fixées sur le vélo",
+      "mono plateau": "un seul engrenage à l'avant : un seul levier pour changer de vitesse",
+      "1x12": "un plateau devant, 12 pignons derrière",
+      "cassette": "les engrenages de la roue arrière",
+      "11/44": "du plus petit (11 dents, pour aller vite) au plus grand (44 dents, pour monter)",
+      "11-44T": "du plus petit pignon (11 dents) au plus grand (44 dents)",
+      "40T": "le plateau avant a 40 dents",
+      "tubeless": "pneu sans chambre à air, qui crève beaucoup moins",
+      "tubeless ready": "prêt à passer sans chambre à air",
+      "hydrauliques": "freins actionnés par un liquide : plus puissants et plus doux",
+      "fourche": "la pièce qui tient la roue avant",
+      "pivot": "le tube de la fourche qui monte vers le guidon",
+      "potence": "la pièce qui relie le guidon au vélo",
+      "cintre": "le guidon",
+      "flare": "l'écartement du bas du guidon, pour mieux tenir le vélo",
+      "reach": "la distance vers l'avant jusqu'aux mains",
+      "drop": "la hauteur entre le haut et le bas du guidon",
+      "centerlock": "système de fixation du disque de frein",
+      "axe traversant": "axe qui traverse la roue pour la fixer solidement",
+      "manivelle": "le bras qui porte la pédale",
+      "6061": "un alliage d'aluminium léger et solide",
+      "dérailleur": "la pièce qui fait passer la chaîne d'un pignon à l'autre",
+      "braquets": "les combinaisons de vitesses",
+      "développement": "la distance parcourue pour un tour de pédale"
+    },
+    "accessories": [
+      {
+        "name": "Pédales automatiques gravel",
+        "why": "Decathlon le conseille pour exploiter pleinement le vélo (livré avec des pédales plates).",
+        "for": [
+          "route",
+          "sec",
+          "boue",
+          "voyage"
+        ]
+      },
+      {
+        "name": "Valves tubeless (réf. 8551979)",
+        "why": "Pour passer les pneus en tubeless et crever beaucoup moins.",
+        "for": [
+          "sec",
+          "boue"
+        ]
+      },
+      {
+        "name": "Liquide préventif tubeless (réf. 8363393)",
+        "why": "Bouche tout seul les petites crevaisons.",
+        "for": [
+          "sec",
+          "boue"
+        ]
+      },
+      {
+        "name": "Sacoches de fourche",
+        "why": "La fourche a trois inserts de chaque côté pour les fixer.",
+        "for": [
+          "voyage"
+        ]
+      },
+      {
+        "name": "Garde-boue",
+        "why": "Cadre et fourche compatibles : utile sur terrain humide.",
+        "for": [
+          "boue",
+          "route"
+        ]
+      },
+      {
+        "name": "Porte-bagages",
+        "why": "Cadre compatible, pour charger le vélo en voyage.",
+        "for": [
+          "voyage"
+        ]
+      },
+      {
+        "name": "Stickers de protection du cadre (réf. 8486947)",
+        "why": "Protègent la peinture sous les sacoches.",
+        "for": [
+          "voyage"
+        ]
+      },
+      {
+        "name": "Casque route / gravel",
+        "why": "Indispensable dès la première sortie.",
+        "for": [
+          "route",
+          "sec",
+          "boue",
+          "voyage"
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Théo",
+        "rating": 5,
+        "text": "Impérial sur chemins blancs et pistes forestières, les pneus de 45 mm filtrent bien les cailloux."
+      },
+      {
+        "author": "Sarah",
+        "rating": 5,
+        "text": "Premier vélo de gravel, j'avais peur des vitesses mais le mono plateau est hyper simple."
+      },
+      {
+        "author": "Maxime",
+        "rating": 4,
+        "text": "Transmission SRAM Apex 1x12 et freins hydrauliques à ce prix, difficile de trouver mieux. Il manque un peu de développement sur le plat."
+      },
+      {
+        "author": "Julie",
+        "rating": 5,
+        "text": "Parti trois jours en bikepacking avec les sacoches sur la fourche, aucun souci."
+      },
+      {
+        "author": "Antoine",
+        "rating": 3,
+        "text": "Bon vélo mais les pédales plates fournies sont basiques, j'ai mis des automatiques."
+      },
+      {
+        "author": "Nadia",
+        "rating": 4,
+        "text": "Confortable sur les longues sorties grâce à la tige de selle qui filtre les vibrations."
+      },
+      {
+        "author": "Lucas",
+        "rating": 4,
+        "text": "Passage en tubeless facile avec les valves et le liquide conseillés, plus aucune crevaison."
+      },
+      {
+        "author": "Emma",
+        "rating": 2,
+        "text": "Livraison longue et réglage du dérailleur à refaire à l'atelier en arrivant."
+      }
+    ]
+  }
+}

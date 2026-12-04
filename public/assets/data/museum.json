@@ -1,0 +1,562 @@
+{
+  "rooms": [
+    {
+      "slug": "hall",
+      "name_fr": "Hall d'accueil",
+      "name_en": "Main Hall",
+      "description_fr": "Bienvenue au Musée des Réussites de l'Humanité (2006–2046). Parcourez les salles, zoomez sur les œuvres ou passez vers nos trois ailes.",
+      "description_en": "Welcome to the Museum of Human Achievements (2006–2046). Walk through the rooms, zoom into exhibits, or step into our three themed wings.",
+      "doors": [
+        {
+          "target": "embarquement",
+          "label_fr": "Salle Embarquement",
+          "label_en": "Boarding Wing",
+          "place": {
+            "wall": "back",
+            "at": 0.12
+          }
+        },
+        {
+          "target": "sport",
+          "label_fr": "Salle Sport & Decathlon",
+          "label_en": "Sports & Decathlon Wing",
+          "place": {
+            "wall": "back",
+            "at": 0.88
+          }
+        },
+        {
+          "target": "automobile",
+          "label_fr": "Salle Automobile",
+          "label_en": "Automotive Wing",
+          "place": {
+            "wall": "right",
+            "depth": 0.42
+          }
+        }
+      ],
+      "theme": "hall"
+    },
+    {
+      "slug": "embarquement",
+      "name_fr": "Salle Embarquement",
+      "name_en": "Boarding Wing",
+      "description_fr": "Embarquez pour la Traversée sous la Manche : ingénierie maritime, tunnels intelligents et mobilité résiliente même hors connexion.",
+      "description_en": "Board the Channel Crossing: marine engineering, smart tunnels, and resilient mobility even when offline.",
+      "doors": [
+        {
+          "target": "sport",
+          "label_fr": "Salle Sport & Decathlon",
+          "label_en": "Sports & Decathlon Wing",
+          "place": {
+            "wall": "back",
+            "at": 0.88
+          }
+        },
+        {
+          "target": "hall",
+          "label_fr": "Retour au Hall",
+          "label_en": "Back to Hall",
+          "place": {
+            "wall": "right",
+            "depth": 0.42
+          }
+        }
+      ],
+      "theme": "embarquement"
+    },
+    {
+      "slug": "sport",
+      "name_fr": "Salle Sport & Decathlon",
+      "name_en": "Sports & Decathlon Wing",
+      "description_fr": "Galerie dédiée au Défi Decathlon Smart Description : du textile quotidien au Gravel Van Rysel, l'interface métamorphose son discours selon votre profil sportif.",
+      "description_en": "Gallery dedicated to the Decathlon Smart Description Challenge: from everyday socks to the Van Rysel Gravel bike, the interface adapts to your athlete profile.",
+      "doors": [
+        {
+          "target": "embarquement",
+          "label_fr": "Salle Embarquement",
+          "label_en": "Boarding Wing",
+          "place": {
+            "wall": "back",
+            "at": 0.1
+          }
+        },
+        {
+          "target": "hall",
+          "label_fr": "Retour au Hall",
+          "label_en": "Back to Hall",
+          "place": {
+            "wall": "right",
+            "depth": 0.42
+          }
+        },
+        {
+          "target": "automobile",
+          "label_fr": "Salle Automobile",
+          "label_en": "Automotive Wing",
+          "place": {
+            "wall": "back",
+            "at": 0.9
+          }
+        }
+      ],
+      "theme": "sport"
+    },
+    {
+      "slug": "automobile",
+      "name_fr": "Salle Automobile",
+      "name_en": "Automotive Wing",
+      "description_fr": "Mobilité sobre, aérodynamisme extrême et coin Red Bull : l'art d'aller loin sans gaspiller d'énergie ni de mémoire.",
+      "description_en": "Frugal mobility, extreme aerodynamics, and the Red Bull corner: going far without wasting energy or memory.",
+      "doors": [
+        {
+          "target": "hall",
+          "label_fr": "Retour au Hall",
+          "label_en": "Back to Hall",
+          "place": {
+            "wall": "right",
+            "depth": 0.42
+          }
+        },
+        {
+          "target": "sport",
+          "label_fr": "Salle Sport & Decathlon",
+          "label_en": "Sports & Decathlon Wing",
+          "place": {
+            "wall": "back",
+            "at": 0.9
+          }
+        }
+      ],
+      "theme": "automobile"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "room_slug": "hall",
+      "year": 2026,
+      "title_fr": "Capsule Temporelle 2006–2046",
+      "title_en": "2006–2046 Time Capsule",
+      "category_fr": "Patrimoine",
+      "category_en": "Heritage",
+      "inventor": "Collectif des Nuitudiants",
+      "summary_fr": "Scellée lors de la 20e édition de la Nuit de l'Info, elle conserve les premiers prototypes d'un numérique sobre et joyeux.",
+      "summary_en": "Sealed during the 20th Nuit de l'Info, it preserves the earliest prototypes of frugal and joyful computing.",
+      "humor_fr": "Contient encore trois gobelets de café tiède et un post-it disant « ne pas toucher à la prod le vendredi ».",
+      "humor_en": "Still contains three lukewarm coffee cups and a sticky note reading 'do not deploy on Fridays'.",
+      "place": {
+        "wall": "floor",
+        "x": -330,
+        "z": -330,
+        "w": 150,
+        "ph": 110,
+        "h": 150
+      }
+    },
+    {
+      "id": 2,
+      "room_slug": "hall",
+      "year": 2031,
+      "title_fr": "Traducteur Universel de Miaulements",
+      "title_en": "Universal Meow Translator",
+      "category_fr": "Communication",
+      "category_en": "Communication",
+      "inventor": "Dr. Félicie Chabot",
+      "summary_fr": "Permet enfin de distinguer un « j'ai faim » d'un « je médite sur l'existence humaine devant ma gamelle à moitié pleine ».",
+      "summary_en": "Finally distinguishes 'I am starving' from 'I am contemplating the void before my half-full bowl'.",
+      "humor_fr": "94 % des traductions reviennent quand même à : « Ouvre cette porte, humain ».",
+      "humor_en": "94% of translations still boil down to: 'Open this door, human.'",
+      "place": {
+        "wall": "left",
+        "depth": 0.14,
+        "w": 230,
+        "h": 170
+      }
+    },
+    {
+      "id": 3,
+      "room_slug": "hall",
+      "year": 2036,
+      "title_fr": "Horloge Solaire Open-Source",
+      "title_en": "Open-Source Solar Clock",
+      "category_fr": "Énergie",
+      "category_en": "Energy",
+      "inventor": "Atelier Lépine 2.0",
+      "summary_fr": "Synchronisée sur l'ensoleillement local sans aucune batterie au lithium, elle alimente l'éclairage adaptatif du musée.",
+      "summary_en": "Synchronized with local sunlight with zero lithium batteries, powering the museum's adaptive lighting.",
+      "humor_fr": "En Bretagne l'hiver, elle indique prudemment « bientôt l'heure du goûter ».",
+      "humor_en": "On cloudy winter afternoons, it cautiously displays 'almost tea time'.",
+      "place": {
+        "wall": "back",
+        "at": 0.5,
+        "w": 470,
+        "h": 336
+      }
+    },
+    {
+      "id": 4,
+      "room_slug": "hall",
+      "year": 2040,
+      "title_fr": "Compas d'Accessibilité Universelle",
+      "title_en": "Universal Accessibility Compass",
+      "category_fr": "Inclusion",
+      "category_en": "Inclusion",
+      "inventor": "Consortium ClaireVue",
+      "summary_fr": "Adapte instantanément chaque texte, contraste et synthèse vocale au confort cognitif et visuel de chaque visiteur.",
+      "summary_en": "Instantly adapts text, contrast, and voice synthesis to every visitor's cognitive and visual comfort.",
+      "humor_fr": "Refuse catégoriquement d'afficher du texte gris clair sur fond blanc, même sous la menace.",
+      "humor_en": "Point-blank refuses to render light-gray text on a white background, even under duress.",
+      "place": {
+        "wall": "right",
+        "depth": 0.14,
+        "w": 200,
+        "h": 200,
+        "frame": "black"
+      }
+    },
+    {
+      "id": 5,
+      "room_slug": "hall",
+      "year": 2046,
+      "title_fr": "Grimoire des Prompts Bienveillants",
+      "title_en": "Grimoire of Kind Prompts",
+      "category_fr": "Informatique",
+      "category_en": "Computing",
+      "inventor": "Archive Mondiale de l'IA",
+      "summary_fr": "Recueil des requêtes qui ont aidé l'humanité à collaborer avec ses outils plutôt qu'à tout automatiser aveuglément.",
+      "summary_en": "A compendium of queries that helped humanity collaborate with its tools rather than blindly automate everything.",
+      "humor_fr": "Dire « s'il te plaît » n'accélère pas la compilation, mais ça rend l'équipe beaucoup plus sympa.",
+      "humor_en": "Saying 'please' does not speed up compilation, yet somehow makes the whole team nicer.",
+      "place": {
+        "wall": "left",
+        "depth": 0.41,
+        "w": 180,
+        "h": 230
+      }
+    },
+    {
+      "id": 6,
+      "room_slug": "embarquement",
+      "year": 2026,
+      "title_fr": "Compagnon de Traversée Hors-Ligne",
+      "title_en": "Offline Crossing Companion",
+      "category_fr": "Résilience",
+      "category_en": "Resilience",
+      "inventor": "Équipe Getlink Opale",
+      "summary_fr": "Garde les informations essentielles et les jeux de bord disponibles pendant 35 minutes sous la Manche sans réseau.",
+      "summary_en": "Keeps essential travel info and onboard family games available for 35 minutes under the Channel with zero signal.",
+      "humor_fr": "Résiste même aux enfants qui demandent « on arrive quand ? » toutes les quatre secondes.",
+      "humor_en": "Even survives kids asking 'are we there yet?' every four seconds.",
+      "place": {
+        "wall": "left",
+        "depth": 0.14,
+        "w": 220,
+        "h": 170,
+        "frame": "white"
+      }
+    },
+    {
+      "id": 7,
+      "room_slug": "embarquement",
+      "year": 2029,
+      "title_fr": "Valise à Lévitation Douce",
+      "title_en": "Soft-Levitation Suitcase",
+      "category_fr": "Voyage",
+      "category_en": "Travel",
+      "inventor": "Studio AéroRail",
+      "summary_fr": "Flotte à trois millimètres au-dessus du quai grâce à des aimants passifs, épargnant dos et roulettes.",
+      "summary_en": "Floats three millimeters above the platform using passive magnets, sparing both backs and suitcase wheels.",
+      "humor_fr": "Ne fonctionne malheureusement pas sur les escaliers en colimaçon des gares historiques.",
+      "humor_en": "Unfortunately does not climb spiral staircases in historic train stations.",
+      "place": {
+        "wall": "floor",
+        "x": -260,
+        "z": -330,
+        "w": 150,
+        "ph": 110,
+        "h": 150
+      }
+    },
+    {
+      "id": 8,
+      "room_slug": "embarquement",
+      "year": 2034,
+      "title_fr": "Shuttle Hydro-Silencieux",
+      "title_en": "Hydro-Silent Shuttle",
+      "category_fr": "Transport",
+      "category_en": "Transport",
+      "inventor": "Ingénierie TransManche",
+      "summary_fr": "Récupère l'énergie cinétique de chaque freinage pour alimenter la ventilation du tunnel à 100 %.",
+      "summary_en": "Harvests braking kinetic energy to power 100% of the tunnel's ventilation system.",
+      "humor_fr": "Tellement silencieux qu'on entend enfin le voisin manger ses chips.",
+      "humor_en": "So quiet you can finally hear the passenger next to you crunching crisps.",
+      "place": {
+        "wall": "back",
+        "at": 0.5,
+        "w": 515,
+        "h": 291,
+        "frame": "black"
+      }
+    },
+    {
+      "id": 9,
+      "room_slug": "embarquement",
+      "year": 2039,
+      "title_fr": "Billet Algue Comestible",
+      "title_en": "Edible Seaweed Ticket",
+      "category_fr": "Écologie",
+      "category_en": "Ecology",
+      "inventor": "Labo Littoral Côte d'Opale",
+      "summary_fr": "Une fois scanné au portique franco-britannique, ce titre de transport goût menthe-citron remplace le papier.",
+      "summary_en": "Once scanned at the Franco-British gate, this mint-lemon pass replaces paper tickets altogether.",
+      "humor_fr": "Attention à ne pas le manger avant le contrôle douanier.",
+      "humor_en": "Try not to eat it before passport control.",
+      "place": {
+        "wall": "right",
+        "depth": 0.14,
+        "w": 200,
+        "h": 160,
+        "frame": "white"
+      }
+    },
+    {
+      "id": 10,
+      "room_slug": "embarquement",
+      "year": 2043,
+      "title_fr": "Hublot Panoramique à Réalité Marine",
+      "title_en": "Marine-Reality Panorama Window",
+      "category_fr": "Culture",
+      "category_en": "Culture",
+      "inventor": "Observatoire de la Manche",
+      "summary_fr": "Affiche en temps réel la faune marine au-dessus du tunnel grâce aux capteurs acoustiques sous-marins.",
+      "summary_en": "Displays real-time marine wildlife swimming above the tunnel using subsea acoustic sensors.",
+      "humor_fr": "Les phoques locaux saluent désormais les trains de 18h12.",
+      "humor_en": "Local seals now reliably wave at the 18:12 shuttle.",
+      "place": {
+        "wall": "left",
+        "depth": 0.41,
+        "w": 200,
+        "h": 200,
+        "frame": "black"
+      }
+    },
+    {
+      "id": 11,
+      "room_slug": "sport",
+      "year": 2027,
+      "title_fr": "Chaussettes RS 100 & RunDry Caméléon",
+      "title_en": "RS 100 & RunDry Chameleon Socks",
+      "category_fr": "Textile",
+      "category_en": "Apparel",
+      "inventor": "Atelier Artengo / Decathlon",
+      "summary_fr": "Fibres coton majoritaire avec renforts bouclettes talon/pointe : confort immédiat, durabilité mesurée.",
+      "summary_en": "Cotton-rich knit with terry heel/toe reinforcement: instant comfort and measured abrasion durability.",
+      "humor_fr": "Leur seul défaut non résolu : la disparition mystérieuse d'une chaussette sur deux au lavage.",
+      "humor_en": "Their only unsolved bug: one sock still mysteriously vanishes in the laundry.",
+      "place": {
+        "wall": "left",
+        "depth": 0.14,
+        "w": 210,
+        "h": 170,
+        "frame": "white"
+      },
+      "decathlon_slug": "chaussettes"
+    },
+    {
+      "id": 12,
+      "room_slug": "sport",
+      "year": 2032,
+      "title_fr": "Vélo Gravel Van Rysel GRVL AF",
+      "title_en": "Van Rysel GRVL AF Gravel Bike",
+      "category_fr": "Cyclisme",
+      "category_en": "Cycling",
+      "inventor": "Van Rysel · Flandres",
+      "summary_fr": "Cadre aluminium 6061, fourche carbone et transmission SRAM Apex 1x12v pour avaler route et sentiers.",
+      "summary_en": "Double-butted 6061 aluminum frame, carbon fork, and SRAM Apex 1x12 drivetrain built for road and trail.",
+      "humor_fr": "Livré sans mode d'emploi de 400 pages, parce qu'un seul schéma suffit.",
+      "humor_en": "Ships without a 400-page manual, because one clear diagram is enough.",
+      "place": {
+        "wall": "left",
+        "depth": 0.41,
+        "w": 250,
+        "h": 170,
+        "frame": "white"
+      },
+      "decathlon_slug": "velo"
+    },
+    {
+      "id": 13,
+      "room_slug": "sport",
+      "year": 2026,
+      "title_fr": "Vitrine Caméléon Decathlon (Smart Description)",
+      "title_en": "Decathlon Chameleon Showcase (Smart Description)",
+      "category_fr": "Défi Decathlon",
+      "category_en": "Decathlon Challenge",
+      "inventor": "Équipe EtPuisThonpy",
+      "summary_fr": "Ouvrez la fiche produit caméléon complète : géométrie variable, guide des tailles, synthèse audio, mode lecture épurée et personnalisation par niveau.",
+      "summary_en": "Open the full chameleon product experience: variable layout, smart size guide, audio synthesis, distraction-free reading, and skill-level adaptation.",
+      "humor_fr": "Chaussettes à 3 € ou Gravel à 1150 € : chacun a enfin sa propre mise en scène.",
+      "humor_en": "€3 socks or €1,150 gravel bike: every product finally gets the spotlight it deserves.",
+      "decathlon_slug": "chaussettes",
+      "place": {
+        "wall": "back",
+        "at": 0.5,
+        "w": 492,
+        "h": 302,
+        "frame": "screen"
+      },
+      "decathlon_direct": true
+    },
+    {
+      "id": 14,
+      "room_slug": "sport",
+      "year": 2038,
+      "title_fr": "Semelles à Énergie Cinétique",
+      "title_en": "Kinetic-Energy Soles",
+      "category_fr": "Athlétisme",
+      "category_en": "Athletics",
+      "inventor": "Collectif Foulée Propre",
+      "summary_fr": "Chaque foulée recharge une micro-balise de sécurité lumineuse pour courir la nuit en toute visibilité.",
+      "summary_en": "Every stride charges a micro safety beacon so night runners stay visible without disposable batteries.",
+      "humor_fr": "Plus vous courez vite, plus vos chaussures brillent : idéal pour impressionner les hérissons.",
+      "humor_en": "The faster you run, the brighter your shoes glow—great for impressing local hedgehogs.",
+      "place": {
+        "wall": "floor",
+        "x": 280,
+        "z": -330,
+        "w": 140,
+        "ph": 110,
+        "h": 140
+      }
+    },
+    {
+      "id": 15,
+      "room_slug": "sport",
+      "year": 2044,
+      "title_fr": "Ballon Solaire Indégonflable",
+      "title_en": "Flat-Proof Solar Ball",
+      "category_fr": "Jeux collectifs",
+      "category_en": "Team Sports",
+      "inventor": "Cour de Récré 2044",
+      "summary_fr": "Structure alvéolaire imprimée en résine végétale : rebond parfait sur bitume, herbe ou sable sans valve.",
+      "summary_en": "Plant-resin lattice structure delivering a crisp bounce on asphalt, grass, or sand with no air valve.",
+      "humor_fr": "Même le chien du voisin ne réussit plus à le crever (il a pourtant essayé très fort).",
+      "humor_en": "Even the neighbor's dog failed to pop it (not for lack of trying).",
+      "place": {
+        "wall": "right",
+        "depth": 0.14,
+        "w": 200,
+        "h": 200,
+        "frame": "white"
+      }
+    },
+    {
+      "id": 16,
+      "room_slug": "automobile",
+      "year": 2028,
+      "title_fr": "Micro-Citadine Modulable",
+      "title_en": "Modular Micro-City Car",
+      "category_fr": "Sobriété",
+      "category_en": "Frugality",
+      "inventor": "Usine Nord-Avenir",
+      "summary_fr": "450 kg tout compris, quatre places, batterie interchangeable en station et carrosserie en lin compressé.",
+      "summary_en": "450 kg total weight, four seats, swappable station battery, and compressed-flax bodywork.",
+      "humor_fr": "Se gare dans l'espace autrefois réservé à un gros caddie de supermarché.",
+      "humor_en": "Parks comfortably in the footprint once claimed by a large shopping trolley.",
+      "place": {
+        "wall": "floor",
+        "x": 0,
+        "z": -260,
+        "w": 300,
+        "ph": 30,
+        "h": 190,
+        "glass": false
+      }
+    },
+    {
+      "id": 17,
+      "room_slug": "automobile",
+      "year": 2030,
+      "title_fr": "Pneu Sans Air Auto-Régénérant",
+      "title_en": "Self-Healing Airless Tire",
+      "category_fr": "Matériaux",
+      "category_en": "Materials",
+      "inventor": "Laboratoire GommeDouce",
+      "summary_fr": "Lamelles souples en caoutchouc recyclé absorbant les nids-de-poule sans jamais craindre la crevaison.",
+      "summary_en": "Flexible recycled-rubber ribs that soak up potholes with zero risk of a flat tire.",
+      "humor_fr": "Les clous sur la route ont officiellement déposé le bilan.",
+      "humor_en": "Stray nails on the road have officially filed for bankruptcy.",
+      "place": {
+        "wall": "left",
+        "depth": 0.14,
+        "w": 200,
+        "h": 200,
+        "frame": "black"
+      }
+    },
+    {
+      "id": 18,
+      "room_slug": "automobile",
+      "year": 2033,
+      "title_fr": "Prototype Biocarburant aux Algues",
+      "title_en": "Algae Biofuel Prototype",
+      "category_fr": "Biotech",
+      "category_en": "Biotech",
+      "inventor": "BioMoteur Manche",
+      "summary_fr": "Motorisation hybride alimentée par des micro-algues cultivées en circuit fermé capturant le CO₂ atmosphérique.",
+      "summary_en": "Hybrid powertrain fueled by closed-loop microalgae that capture atmospheric CO₂ as they grow.",
+      "humor_fr": "Sent légèrement le sushi chaud quand on accélère franchement.",
+      "humor_en": "Smells faintly of warm sushi when you floor the pedal.",
+      "place": {
+        "wall": "back",
+        "at": 0.58,
+        "w": 448,
+        "h": 291,
+        "frame": "black"
+      }
+    },
+    {
+      "id": 19,
+      "room_slug": "automobile",
+      "year": 2037,
+      "title_fr": "Tableau de Bord Zéro-Écran",
+      "title_en": "Zero-Screen Dashboard",
+      "category_fr": "Ergonomie",
+      "category_en": "Ergonomics",
+      "inventor": "Collectif BoutonPhysique",
+      "summary_fr": "Retour triomphal des boutons rotatifs tactiles manipulables sans quitter la route des yeux.",
+      "summary_en": "The triumphant return of physical rotary dials you can adjust without ever taking your eyes off the road.",
+      "humor_fr": "Plus besoin de naviguer dans six sous-menus pour allumer le dégivreur.",
+      "humor_en": "No more diving through six nested submenus just to turn on the defroster.",
+      "place": {
+        "wall": "right",
+        "depth": 0.14,
+        "w": 230,
+        "h": 160,
+        "frame": "black"
+      }
+    },
+    {
+      "id": 20,
+      "room_slug": "automobile",
+      "year": 2042,
+      "title_fr": "Coin Red Bull : Châssis Ultra-Léger < 300 Mo",
+      "title_en": "Red Bull Corner: Ultra-Light Chassis < 300 MB",
+      "category_fr": "Performance",
+      "category_en": "Performance",
+      "inventor": "Écurie Mémoire Sobre",
+      "summary_fr": "Démonstrateur aérodynamique inspiré du web frugal : zéro surcharge inutile, réponse instantanée sous 300 Mo.",
+      "summary_en": "Aerodynamic demonstrator inspired by frugal web engineering: zero bloat, instant response under 300 MB.",
+      "humor_fr": "Donne des ailes au navigateur même sur un vieux PC de salle de TP.",
+      "humor_en": "Gives wings to the browser even on an aging university lab PC.",
+      "place": {
+        "wall": "left",
+        "depth": 0.41,
+        "w": 230,
+        "h": 180,
+        "frame": "black"
+      }
+    }
+  ]
+}

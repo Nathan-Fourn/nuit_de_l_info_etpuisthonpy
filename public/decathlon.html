@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vitrine Caméléon : une fiche produit qui change de forme entre une paire de chaussettes et un vélo gravel.">
+    <title>Vitrine Caméléon · Musée 2046</title>
+    <link rel="stylesheet" href="assets/css/decathlon.css">
+</head>
+<body data-template="quotidien" data-profile="regulier">
+    <a class="skip-link" href="#product">Aller à la fiche produit</a>
+
+    <header class="topbar">
+        <nav class="crumbs" aria-label="Fil d'Ariane">
+            <a href="index.html?room=sport">← Musée · Salle Sport</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Vitrine Caméléon</span>
+        </nav>
+
+        <div class="switches">
+            <div class="switch keys" role="radiogroup" aria-label="Produit">
+                <button type="button" role="radio" data-product="chaussettes" aria-checked="true">🧦 <span>Chaussettes</span></button>
+                <button type="button" role="radio" data-product="velo" aria-checked="false">🚲 <span>Vélo gravel</span></button>
+            </div>
+
+            <div class="switch keys" role="radiogroup" aria-label="Votre niveau">
+                <button type="button" role="radio" data-profile="debutant" aria-checked="false">🌱 <span>Je découvre</span></button>
+                <button type="button" role="radio" data-profile="regulier" aria-checked="true">⚡ <span>Je pratique</span></button>
+                <button type="button" role="radio" data-profile="expert" aria-checked="false">🔬 <span>Expert</span></button>
+            </div>
+        </div>
+
+        <div class="a11y-bar" role="toolbar" aria-label="Confort de lecture">
+            <button type="button" data-a11y="clean" aria-pressed="false" title="Masque le secondaire, aère le texte">📖 <span>Lecture épurée</span></button>
+            <button type="button" data-a11y="speak" aria-pressed="false" title="Lit le résumé à voix haute">🔊 <span>Écouter</span></button>
+            <button type="button" data-a11y="smaller" aria-label="Texte plus petit">A−</button>
+            <button type="button" data-a11y="bigger" aria-label="Texte plus grand">A+</button>
+            <button type="button" data-a11y="readable" aria-pressed="false" title="Police plus lisible, lettres espacées">Aa <span>Police lisible</span></button>
+            <button type="button" data-a11y="contrast" aria-pressed="false" title="Contraste renforcé">◐ <span>Contraste</span></button>
+        </div>
+    </header>
+
+    <main id="product" tabindex="-1"></main>
+
+    <div id="coach" class="coach" role="status" aria-live="polite" hidden></div>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+
+    <footer class="foot-note">
+        Défi Decathlon « Description Produit Caméléon » · Nuit de l'Info 2026 · équipe Et puis Thonpy.
+        Données produit : fichiers officiels fournis par Decathlon.
+    </footer>
+
+    <script type="module" src="assets/js/decathlon/page.js"></script>
+</body>
+</html>
