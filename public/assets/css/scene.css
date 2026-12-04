@@ -1,0 +1,665 @@
+/* =========================================================
+   Salle de musée en perspective (voir assets/js/musee/scene.js)
+   Monde : largeur 1500, profondeur 1200 (z de +350 à -850),
+   plafond 330 au-dessus de l'œil, sol 230 en dessous.
+   ========================================================= */
+
+.scene-stage {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #111;
+    box-shadow: var(--shadow);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.scene-stage:active {
+    cursor: grabbing;
+}
+
+.scene {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1200px;
+    height: 650px;
+    perspective: 650px;
+    perspective-origin: 50% 46%;
+    transform-origin: 0 0;
+    overflow: hidden;
+}
+
+.scene__room {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+.scene__room.is-animated {
+    transition: transform 0.9s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ---------- Les cinq faces ---------- */
+.face {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    backface-visibility: hidden;
+    overflow: hidden;
+}
+
+
+
+
+.face--floor {
+    overflow: visible;
+}
+
+
+/* Murs : couleur du thème + plinthe + ombre vers les coins */
+.face--back,
+.face--left,
+.face--right {
+    background:
+        linear-gradient(to top, var(--baseboard) 0 22px, transparent 22px),
+        var(--wall-pattern, none),
+        var(--wall);
+}
+
+.face--left::after,
+.face--right::after,
+.face--back::after,
+.face--floor::after,
+.face--ceiling::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Les murs latéraux s'assombrissent vers le fond, le mur du fond vers les coins */
+.face--left::after {
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.32), transparent 55%),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.12), transparent 30%);
+}
+
+.face--right::after {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.32), transparent 55%),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.12), transparent 30%);
+}
+
+.face--back::after {
+    background: radial-gradient(ellipse 70% 90% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.18)),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.1), transparent 25%);
+}
+
+.face--floor {
+    background: var(--floor-pattern, none), var(--floor);
+}
+
+.face--floor::after {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 45%);
+}
+
+.face--ceiling {
+    background: var(--ceiling-pattern, none), var(--ceiling);
+}
+
+.face--ceiling::after {
+    background: linear-gradient(to bottom, transparent 30%, rgba(0, 0, 0, 0.25));
+}
+
+/* ---------- Œuvres accrochées ---------- */
+.exhibit {
+    position: absolute;
+}
+
+.exhibit__light {
+    position: absolute;
+    left: -40%;
+    right: -40%;
+    top: -55%;
+    bottom: -25%;
+    background: radial-gradient(ellipse 50% 60% at 50% 35%, var(--spot), transparent 70%);
+    pointer-events: none;
+}
+
+.exhibit__frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 10px solid var(--frame, #b8892f);
+    border-radius: 2px;
+    background: #fff;
+    cursor: zoom-in;
+    box-shadow:
+        inset 0 0 0 2px rgba(0, 0, 0, 0.25),
+        0 0 0 2px rgba(0, 0, 0, 0.35),
+        8px 14px 18px rgba(0, 0, 0, 0.38);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.exhibit__frame svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.exhibit__frame--gold {
+    --frame: #b8892f;
+    border-image: linear-gradient(135deg, #f3d58a, #a5741f 45%, #f0cf7c 70%, #8a5e17) 1;
+}
+
+.exhibit__frame--black {
+    --frame: #1b1b1b;
+}
+
+.exhibit__frame--white {
+    --frame: #f4f4f4;
+}
+
+.exhibit__frame--screen {
+    --frame: #0b0f19;
+    border-width: 8px;
+    border-radius: 6px;
+    background: #000;
+    box-shadow: 0 0 0 2px #333, 0 0 40px rgba(56, 189, 248, 0.45), 8px 14px 18px rgba(0, 0, 0, 0.4);
+}
+
+.exhibit__frame:hover,
+.exhibit__frame:focus-visible {
+    transform: scale(1.04);
+    box-shadow:
+        0 0 0 4px var(--gold-bright, #eab308),
+        8px 14px 22px rgba(0, 0, 0, 0.45);
+    outline: none;
+}
+
+.exhibit__label {
+    position: absolute;
+    left: calc(100% + 18px);
+    bottom: 6%;
+    width: 104px;
+    padding: 7px 8px;
+    background: #fbf8f1;
+    border-radius: 2px;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+    font: 600 11px/1.25 var(--font-sans);
+    color: #222;
+}
+
+.exhibit__label strong {
+    display: block;
+    font-size: 11.5px;
+    margin-bottom: 3px;
+}
+
+.exhibit__label span {
+    color: #8a6a2b;
+}
+
+/* ---------- Vitrines sur socle ---------- */
+.showcase {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+}
+
+.showcase > * {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+}
+
+.showcase__side {
+    width: var(--w);
+    height: var(--ph);
+    background: var(--plinth, #f2efe8);
+}
+
+.showcase__side--front {
+    transform: translate3d(calc(var(--w) / -2), calc(var(--ph) * -1), calc(var(--w) / 2));
+}
+
+.showcase__side--left {
+    transform: translate3d(calc(var(--w) / -2), calc(var(--ph) * -1), calc(var(--w) / -2)) rotateY(-90deg);
+    filter: brightness(0.82);
+}
+
+.showcase__side--right {
+    transform: translate3d(calc(var(--w) / 2), calc(var(--ph) * -1), calc(var(--w) / 2)) rotateY(90deg);
+    filter: brightness(0.7);
+}
+
+.showcase__top {
+    width: var(--w);
+    height: var(--w);
+    background: var(--plinth-top, #faf8f3);
+    transform: translate3d(calc(var(--w) / -2), calc(var(--ph) * -1), calc(var(--w) / -2)) rotateX(90deg);
+}
+
+.showcase__shadow {
+    width: calc(var(--w) * 2);
+    height: calc(var(--w) * 2);
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+    transform: translate3d(calc(var(--w) * -1), -1px, calc(var(--w) * -1)) rotateX(90deg);
+    pointer-events: none;
+}
+
+.showcase__glass {
+    width: var(--w);
+    height: calc(var(--oh) + 16px);
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.16) 60%, rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    transform: translate3d(calc(var(--w) / -2), calc((var(--ph) + var(--oh) + 16px) * -1), calc(var(--w) / 2));
+    pointer-events: none;
+}
+
+.showcase__object {
+    width: calc(var(--w) * 0.9);
+    height: var(--oh);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    transform: translate3d(calc(var(--w) * -0.45), calc((var(--ph) + var(--oh)) * -1), 0);
+    filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
+    transition: filter 0.25s ease;
+}
+
+.showcase__object svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.showcase__object:hover,
+.showcase__object:focus-visible {
+    outline: none;
+    filter: drop-shadow(0 0 10px var(--gold-bright, #eab308)) drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
+}
+
+.showcase__plate {
+    width: calc(var(--w) * 0.8);
+    padding: 4px;
+    background: #1d1d1d;
+    color: #f5e7c4;
+    font: 600 8px/1.2 var(--font-sans);
+    text-align: center;
+    transform: translate3d(calc(var(--w) * -0.4), calc(var(--ph) * -0.55), calc(var(--w) / 2 + 1px));
+    pointer-events: none;
+}
+
+/* ---------- Portes ---------- */
+.door {
+    position: absolute;
+    padding: 0;
+    border: 12px solid var(--door-frame, #f1ece1);
+    border-bottom: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.door__opening {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.35)),
+        var(--next-wall, #d9d2c4);
+    box-shadow: inset 14px 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.door__sign {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 22px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 5px 12px;
+    border-radius: 3px;
+    background: #14532d;
+    color: #fff;
+    font: 700 15px/1 var(--font-sans);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.door__sign::before {
+    content: "▲ ";
+    font-size: 11px;
+}
+
+.door:hover .door__opening,
+.door:focus-visible .door__opening {
+    filter: brightness(1.25);
+}
+
+.door:focus-visible {
+    outline: 6px solid var(--gold-bright, #eab308);
+}
+
+.door--to-hall { --next-wall: #b4553f; }
+.door--to-embarquement { --next-wall: #dfe7ee; }
+.door--to-sport { --next-wall: #1f7fbf; }
+.door--to-automobile { --next-wall: #3a3d44; }
+
+/* ---------- Flèches au sol ---------- */
+.floor-arrow {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.92);
+    background: rgba(140, 22, 22, 0.88);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transform: rotate(var(--angle));
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.floor-arrow svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.floor-arrow:hover,
+.floor-arrow:focus-visible {
+    background: #dc2626;
+    transform: rotate(var(--angle)) scale(1.15);
+    outline: none;
+}
+
+/* ---------- Barre de contrôle (en bas, comme une visite de musée) ---------- */
+.tour-hud {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(40, 40, 40, 0.72);
+    backdrop-filter: blur(6px);
+    z-index: 5;
+}
+
+.tour-hud-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: #8c1616;
+    color: #fff;
+    font: 800 15px/1 var(--font-sans);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.tour-hud-btn:hover,
+.tour-hud-btn:focus-visible {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+.room-viewport {
+    position: relative;
+}
+
+.room-viewport.is-transitioning .scene {
+    opacity: 0;
+}
+
+.scene {
+    transition: opacity 0.35s ease;
+}
+
+/* =========================================================
+   Thèmes des salles
+   ========================================================= */
+
+/* Hall : galerie classique, murs terre cuite, parquet chêne, verrière */
+.theme-hall {
+    --wall: #b4553f;
+    --wall-pattern: linear-gradient(to bottom, transparent 0 140px, rgba(255, 255, 255, 0.07) 140px 146px, transparent 146px);
+    --baseboard: #e9e1d2;
+    --floor: #c99a62;
+    --floor-pattern:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.13) 0 2px, transparent 2px 64px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 160px, rgba(0, 0, 0, 0.06) 160px 320px),
+        linear-gradient(90deg, #c4925a, #d1a56f 30%, #c08d55 60%, #d0a36b);
+    --ceiling: #f1ede6;
+    --ceiling-pattern:
+        linear-gradient(90deg, transparent 0 380px, rgba(255, 255, 255, 0.85) 380px 1120px, transparent 1120px) center 300px / 100% 560px no-repeat;
+    --spot: rgba(255, 228, 170, 0.55);
+    --plinth: #efe9dc;
+    --plinth-top: #faf6ee;
+    --door-frame: #efe8da;
+}
+
+/* Embarquement : quai du shuttle sous la Manche, carrelage blanc, ligne de sécurité */
+.theme-embarquement {
+    --wall: #e9eef2;
+    --wall-pattern:
+        linear-gradient(to bottom, transparent 0 380px, #1d4e89 380px 404px, #f2c230 404px 412px, transparent 412px),
+        repeating-linear-gradient(90deg, rgba(60, 80, 100, 0.13) 0 2px, transparent 2px 56px),
+        repeating-linear-gradient(0deg, rgba(60, 80, 100, 0.13) 0 2px, transparent 2px 28px);
+    --baseboard: #2b3440;
+    --floor: #5b636d;
+    --floor-pattern:
+        linear-gradient(90deg, transparent 0 1180px, #f2c230 1180px 1210px, #2b3440 1210px 1222px, transparent 1222px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 150px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 150px),
+        radial-gradient(ellipse at 50% 80%, #6d7680, #4a5159);
+    --ceiling: #2a313a;
+    --ceiling-pattern:
+        repeating-linear-gradient(0deg, transparent 0 180px, rgba(220, 240, 255, 0.95) 180px 196px, transparent 196px 240px) 420px 0 / 660px 100% no-repeat;
+    --spot: rgba(200, 230, 255, 0.45);
+    --plinth: #d4dbe2;
+    --plinth-top: #eef2f5;
+    --door-frame: #2b3440;
+}
+
+/* Sport : salle de sport, murs bleus, parquet de gymnase avec lignes de terrain */
+.theme-sport {
+    --wall: linear-gradient(to bottom, #e9f3fa 0 160px, #1f7fbf 160px);
+    --wall-pattern: linear-gradient(to bottom, transparent 0 156px, #ffffff 156px 160px, transparent 160px);
+    --baseboard: #0f4c75;
+    --floor: #dcb27a;
+    --floor-pattern:
+        radial-gradient(circle at 50% 420px, transparent 0 148px, #c0392b 148px 156px, transparent 156px),
+        linear-gradient(to bottom, transparent 0 416px, #c0392b 416px 424px, transparent 424px),
+        linear-gradient(90deg, transparent 0 150px, #ffffff 150px 158px, transparent 158px 1346px, #ffffff 1346px 1354px, transparent 1354px),
+        repeating-linear-gradient(90deg, rgba(120, 70, 20, 0.12) 0 2px, transparent 2px 38px),
+        linear-gradient(90deg, #d9ad74, #e4bd88 50%, #d6a96f);
+    --ceiling: #f4f7fa;
+    --ceiling-pattern:
+        radial-gradient(circle, rgba(255, 255, 255, 1) 0 26px, rgba(255, 255, 255, 0) 60px) 0 0 / 300px 300px;
+    --spot: rgba(255, 255, 255, 0.5);
+    --plinth: #ffffff;
+    --plinth-top: #f3f7fa;
+    --door-frame: #0f4c75;
+}
+
+/* Automobile : showroom / garage, murs graphite, sol époxy avec places de parking */
+.theme-automobile {
+    --wall: #34373e;
+    --wall-pattern:
+        linear-gradient(to bottom, transparent 0 300px, #c81e1e 300px 312px, transparent 312px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 70px);
+    --baseboard: #15171b;
+    --floor: #8d939b;
+    --floor-pattern:
+        linear-gradient(90deg, transparent 0 300px, #f2c230 300px 310px, transparent 310px 1190px, #f2c230 1190px 1200px, transparent 1200px),
+        radial-gradient(ellipse 60% 40% at 50% 70%, rgba(255, 255, 255, 0.25), transparent),
+        linear-gradient(to bottom, #6d727a, #9aa0a8);
+    --ceiling: #141518;
+    --ceiling-pattern:
+        repeating-linear-gradient(90deg, transparent 0 230px, rgba(255, 255, 255, 0.92) 230px 240px, transparent 240px 300px);
+    --spot: rgba(255, 255, 255, 0.3);
+    --plinth: #1f2126;
+    --plinth-top: #2b2e35;
+    --door-frame: #15171b;
+}
+
+/* Décors propres à chaque salle (voir decor.js) */
+.decor {
+    position: absolute;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scene__room.is-animated {
+        transition-duration: 0.01s;
+    }
+}
+
+/* ---------- Décors ---------- */
+.decor-title {
+    text-align: center;
+    font: 700 30px/1.15 var(--font-display);
+    letter-spacing: 0.04em;
+    color: #f6e3b4;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.decor-title small {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 0.4em;
+    color: #f3d58a;
+}
+
+.decor-exit {
+    padding: 4px 8px;
+    background: #15803d;
+    color: #fff;
+    font: 700 12px/1 var(--font-sans);
+    border-radius: 2px;
+}
+
+.decor-skylight {
+    background:
+        repeating-linear-gradient(90deg, transparent 0 116px, #cfc8bb 116px 120px),
+        repeating-linear-gradient(0deg, transparent 0 136px, #cfc8bb 136px 140px),
+        linear-gradient(#ffffff, #e8f1fb);
+    box-shadow: 0 0 60px 20px rgba(255, 255, 255, 0.7);
+}
+
+.decor-board {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr 1fr;
+    gap: 6px 14px;
+    padding: 12px 18px;
+    background: #0b1220;
+    border: 6px solid #1f2937;
+    border-radius: 6px;
+    font: 700 17px/1.2 ui-monospace, Consolas, monospace;
+    color: #fbbf24;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+.decor-board b {
+    grid-column: 1 / -1;
+    color: #e2e8f0;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+}
+
+.decor-board .ok {
+    color: #4ade80;
+}
+
+.decor-platform {
+    padding: 8px 16px;
+    background: #1d4e89;
+    color: #fff;
+    font: 800 22px/1 var(--font-sans);
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.decor-score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 26px;
+    background: #111827;
+    border: 6px solid #374151;
+    border-radius: 8px;
+    font: 800 38px/1 ui-monospace, Consolas, monospace;
+    color: #f87171;
+    box-shadow: 0 0 24px rgba(248, 113, 113, 0.35);
+}
+
+.decor-score b {
+    color: #fde047;
+}
+
+.decor-pennants {
+    height: 46px;
+    background:
+        conic-gradient(from 150deg at 50% 0, #f43f5e 0 60deg, transparent 60deg) 0 0 / 60px 46px,
+        conic-gradient(from 150deg at 50% 0, #fde047 0 60deg, transparent 60deg) 30px 0 / 60px 46px;
+    opacity: 0.9;
+}
+
+.decor-neon {
+    text-align: center;
+    font: 900 44px/1 var(--font-sans);
+    letter-spacing: 0.18em;
+    color: #fecaca;
+    text-shadow: 0 0 6px #ef4444, 0 0 18px #ef4444, 0 0 36px #b91c1c;
+}
+
+.decor-shutter {
+    background:
+        repeating-linear-gradient(0deg, #6b7280 0 10px, #4b5563 10px 12px),
+        #6b7280;
+    border: 10px solid #1f2937;
+    border-bottom: 0;
+    box-shadow: inset 0 -30px 40px rgba(0, 0, 0, 0.35);
+}
+
+.decor-podium {
+    border-radius: 50%;
+    background: radial-gradient(circle, #e5e7eb 0 58%, #9ca3af 60%, transparent 62%);
+    box-shadow: 0 0 60px rgba(255, 255, 255, 0.25);
+}
+
+/* Sur le mur de gauche, le cartel passe côté entrée pour ne pas chevaucher l'œuvre suivante */
+.face--left .exhibit__label {
+    left: auto;
+    right: calc(100% + 18px);
+}
+
+@media (max-width: 700px) {
+    .tour-hud {
+        gap: 4px;
+        padding: 4px 6px;
+    }
+
+    .tour-hud-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+    }
+}

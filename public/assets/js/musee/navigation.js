@@ -1,7 +1,5 @@
 import { localized, t } from "../i18n.js";
 
-export const SVG_WIDTH = 1200;
-export const SVG_HEIGHT = 700;
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const MAP_LAYOUT = {
@@ -37,17 +35,6 @@ export function getRoomVisitedStats(items, roomSlug, visitedSet) {
     const roomItems = getItemsForRoom(items, roomSlug);
     const visitedCount = roomItems.filter((item) => visitedSet?.has(item.id)).length;
     return { visitedCount, totalCount: roomItems.length };
-}
-
-export function toPercentCoords(x, y, width = SVG_WIDTH, height = SVG_HEIGHT) {
-    const safeX = Number.isFinite(x) ? x : width / 2;
-    const safeY = Number.isFinite(y) ? y : height / 2;
-    const leftPercent = Math.max(4, Math.min(96, (safeX / width) * 100));
-    const topPercent = Math.max(6, Math.min(94, (safeY / height) * 100));
-    return {
-        left: `${leftPercent.toFixed(2)}%`,
-        top: `${topPercent.toFixed(2)}%`
-    };
 }
 
 export function buildBreadcrumbTrail(historySlugs, rooms) {

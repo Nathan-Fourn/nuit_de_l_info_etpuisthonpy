@@ -5,7 +5,6 @@ import { initCrossing } from "../crossing/crossing.js";
 import { openQuiz } from "../quiz/quiz.js";
 import { mountProduct } from "../products/renderer.js";
 import { loadMuseumData } from "./api.js";
-import { createCamera } from "./camera.js";
 import { createCartelController, getAdjacentItem } from "./cartel.js";
 import { createModal } from "./modal.js";
 import { findRoomBySlug } from "./navigation.js";
@@ -57,24 +56,11 @@ async function start() {
         roomTitle: $("room-title"),
         roomDesc: $("room-description"),
         viewport: $("room-viewport"),
-        svgContainer: $("room-svg-container"),
-        hotspots: $("room-hotspots"),
+        scene: $("room-scene"),
         doorsBar: $("room-doors-bar"),
         mapBlueprint: $("map-blueprint-wrap"),
         mapGrid: $("museum-map-grid")
     };
-
-    const camera = createCamera({
-        viewport: dom.viewport,
-        camera: $("room-camera"),
-        buttons: {
-            zoomIn: $("hud-zoom-in"),
-            zoomOut: $("hud-zoom-out"),
-            left: $("hud-pan-left"),
-            right: $("hud-pan-right"),
-            reset: $("hud-reset")
-        }
-    });
 
     const preferences = initPreferences({
         langBtn: $("btn-toggle-lang"),
@@ -111,6 +97,7 @@ async function start() {
             year: $("cartel-year"),
             category: $("cartel-category"),
             position: $("cartel-position"),
+            art: $("cartel-art"),
             title: $("cartel-title"),
             inventor: $("cartel-inventor"),
             summary: $("cartel-summary"),
@@ -125,6 +112,7 @@ async function start() {
                 const items = roomView.currentItems();
                 const next = getAdjacentItem(items, currentId, direction);
                 if (next) {
+                    roomView.scene.lookAt(next.place);
                     roomView.markVisited(next);
                     cartel.render(next, items);
                 }
@@ -151,10 +139,17 @@ async function start() {
         mapModal.close();
         state.trail = nextTrail(state.trail, slug);
         state.currentRoomSlug = slug;
-        camera.reset();
         await roomView.render();
         updateUrl(state.currentRoomSlug, getLang());
     }
+
+    // --- Contrôles de la visite ---
+    const sceneCtl = roomView.scene;
+    $("hud-zoom-in").addEventListener("click", () => sceneCtl.walk(140));
+    $("hud-zoom-out").addEventListener("click", () => sceneCtl.walk(-140));
+    $("hud-pan-left").addEventListener("click", () => sceneCtl.turn(-20));
+    $("hud-pan-right").addEventListener("click", () => sceneCtl.turn(20));
+    $("hud-reset").addEventListener("click", () => sceneCtl.reset());
 
     $("hud-audio").addEventListener("click", () => {
         const current = roomView.currentRoom();
@@ -177,6 +172,12 @@ async function start() {
             decathlonModal.close();
         } else if (cartel.getActiveItem() && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
             cartel.cycle(e.key === "ArrowLeft" ? -1 : 1);
+        } else if (document.activeElement?.closest?.("#room-viewport")) {
+            const moves = { ArrowLeft: () => sceneCtl.turn(-12), ArrowRight: () => sceneCtl.turn(12), ArrowUp: () => sceneCtl.walk(100), ArrowDown: () => sceneCtl.walk(-100) };
+            if (moves[e.key]) {
+                e.preventDefault();
+                moves[e.key]();
+            }
         }
     });
 

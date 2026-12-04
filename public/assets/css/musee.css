@@ -379,228 +379,24 @@ body {
     box-shadow: var(--shadow-sm);
 }
 
-/* SVG viewport & interactive hotspots */
-.room-viewport {
-    position: relative;
+.cartel-art {
     width: 100%;
-    aspect-ratio: 1200 / 700;
-    background: var(--surface);
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
+    max-height: 220px;
+    aspect-ratio: 4 / 3;
+    margin: 0.25rem 0 0.75rem;
+    border: 8px solid #b8892f;
+    border-radius: 4px;
+    background: #fff;
     overflow: hidden;
-    box-shadow: var(--shadow);
-    cursor: grab;
+    box-shadow: var(--shadow-sm);
 }
 
-.room-viewport:active {
-    cursor: grabbing;
-}
-
-.room-camera {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-origin: center center;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.room-svg-container {
-    width: 100%;
-    height: 100%;
-    transition: opacity 0.25s ease;
-}
-
-.room-viewport.is-transitioning .room-svg-container {
-    opacity: 0.35;
-}
-
-/* Contrôles de la caméra */
-.tour-hud {
-    position: absolute;
-    bottom: 0.75rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0.6rem;
-    border-radius: 10px;
-    background: rgba(15, 23, 42, 0.78);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
-    z-index: 15;
-}
-
-.tour-hud-btn {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    background: #991b1b;
-    color: #ffffff;
-    font-size: 0.9rem;
-    font-weight: 800;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.14s ease, background-color 0.14s ease;
-}
-
-.tour-hud-btn:hover,
-.tour-hud-btn:focus-visible {
-    transform: scale(1.12);
-    background: #dc2626;
-}
-
-.room-svg-container svg {
-    width: 100%;
-    height: 100%;
+.cartel-art svg {
     display: block;
+    width: 100%;
+    height: 100%;
 }
 
-.room-hotspots {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.hotspot {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    pointer-events: auto;
-    cursor: pointer;
-    border: 2px solid transparent;
-    font: inherit;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-@keyframes beaconPulse {
-    0% {
-        box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.55);
-    }
-    70% {
-        box-shadow: 0 0 0 12px rgba(185, 28, 28, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(185, 28, 28, 0);
-    }
-}
-
-.hotspot--item {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(153, 27, 27, 0.92);
-    color: #ffffff;
-    border: 2.5px solid #ffffff;
-    animation: beaconPulse 2.4s infinite;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 0.9rem;
-}
-
-.hotspot--item:hover,
-.hotspot--item:focus-visible {
-    transform: translate(-50%, -50%) scale(1.18);
-    background: #dc2626;
-    color: #ffffff;
-    z-index: 6;
-}
-
-.hotspot--item.is-visited {
-    border-color: var(--success);
-    background: #f0fdf4;
-    color: #14532d;
-    animation: none;
-    box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.24);
-}
-
-.hotspot--item.is-visited:hover,
-.hotspot--item.is-visited:focus-visible {
-    background: var(--success);
-    color: #ffffff;
-}
-
-/* Floating tooltip on hover/focus */
-.hotspot-tooltip {
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
-    padding: 0.35rem 0.65rem;
-    border-radius: 8px;
-    background: #0f172a;
-    color: #f8fafc;
-    font-size: 0.76rem;
-    font-weight: 600;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
-    transition: opacity 0.16s ease, transform 0.16s ease;
-    z-index: 10;
-}
-
-.hotspot-tooltip::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 5px solid transparent;
-    border-top-color: #0f172a;
-}
-
-.hotspot--item:hover .hotspot-tooltip,
-.hotspot--item:focus-visible .hotspot-tooltip {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-.hotspot--door {
-    padding: 0.46rem 0.92rem;
-    border-radius: 999px;
-    background: rgba(15, 23, 42, 0.88);
-    backdrop-filter: blur(6px);
-    color: #ffffff;
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
-    font-size: 0.83rem;
-    font-weight: 700;
-    white-space: nowrap;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
-}
-
-.hotspot--door:hover,
-.hotspot--door:focus-visible {
-    transform: translate(-50%, -50%) scale(1.06);
-    background: var(--accent);
-    border-color: var(--gold-bright);
-    z-index: 6;
-}
-
-.hotspot--door-left {
-    transform: translate(0, -50%);
-}
-
-.hotspot--door-left:hover,
-.hotspot--door-left:focus-visible {
-    transform: translate(0, -50%) scale(1.06);
-}
-
-.hotspot--door-right {
-    transform: translate(0, -50%);
-}
-
-.hotspot--door-right:hover,
-.hotspot--door-right:focus-visible {
-    transform: translate(0, -50%) scale(1.06);
-}
-
-/* Doors bar below SVG */
 .room-doors-bar {
     display: flex;
     flex-wrap: wrap;
@@ -925,21 +721,6 @@ body {
     .site-header,
     .breadcrumb-bar {
         padding: 0.75rem 1rem;
-    }
-
-    .hotspot--item {
-        width: 34px;
-        height: 34px;
-        font-size: 0.78rem;
-    }
-
-    .hotspot--door {
-        font-size: 0.72rem;
-        padding: 0.34rem 0.62rem;
-    }
-
-    .hotspot-tooltip {
-        display: none;
     }
 }
 

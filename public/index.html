@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="assets/css/crossing.css">
     <link rel="stylesheet" href="assets/css/product.css">
     <link rel="stylesheet" href="assets/css/musee.css">
+    <link rel="stylesheet" href="assets/css/scene.css">
 </head>
 <body>
     <a class="skip-link" href="#museum-stage" data-i18n="skipToMuseum">Aller directement à la salle du musée</a>
@@ -125,17 +126,13 @@
             </p>
         </section>
 
-        <!-- Scène galerie virtuelle avec caméra dynamique (zoom & panoramique) -->
+        <!-- Salle en perspective : glisser pour regarder autour, cliquer une œuvre pour s'en approcher -->
         <div class="room-viewport" id="room-viewport">
-            <div class="room-camera" id="room-camera">
-                <div id="room-svg-container" class="room-svg-container" aria-hidden="true"></div>
-                <div id="room-hotspots" class="room-hotspots" role="group" aria-label="Objets et portes de la salle" data-i18n-aria="hotspotsAria"></div>
-            </div>
+            <div id="room-scene" role="group" aria-label="Œuvres et portes de la salle" data-i18n-aria="hotspotsAria"></div>
 
-            <!-- Contrôles de la caméra : zoom, déplacement, recentrage, audio -->
             <div class="tour-hud" role="toolbar" aria-label="Contrôles de visite virtuelle" data-i18n-aria="tourHudAria">
-                <button type="button" id="hud-zoom-in" class="tour-hud-btn" title="Zoom +" aria-label="Zoom avant">+</button>
-                <button type="button" id="hud-zoom-out" class="tour-hud-btn" title="Zoom -" aria-label="Zoom arrière">−</button>
+                <button type="button" id="hud-zoom-in" class="tour-hud-btn" title="Avancer" aria-label="Avancer">+</button>
+                <button type="button" id="hud-zoom-out" class="tour-hud-btn" title="Reculer" aria-label="Reculer">−</button>
                 <button type="button" id="hud-pan-left" class="tour-hud-btn" title="Regarder à gauche" aria-label="Regarder à gauche">◀</button>
                 <button type="button" id="hud-pan-right" class="tour-hud-btn" title="Regarder à droite" aria-label="Regarder à droite">▶</button>
                 <button type="button" id="hud-reset" class="tour-hud-btn" title="Recentrer la vue" aria-label="Recentrer la vue">↺</button>
@@ -215,6 +212,7 @@
                 </button>
             </header>
 
+            <div id="cartel-art" class="cartel-art" aria-hidden="true"></div>
             <h3 id="cartel-title" class="cartel-title"></h3>
             <p id="cartel-inventor" class="cartel-inventor"></p>
             <p id="cartel-summary" class="cartel-summary"></p>
