@@ -24,9 +24,8 @@
     --base-size: 16px;
 }
 
-/* Support unifié du mode sombre (Louis + Aeryn Traversée tunnel) */
+/* Mode sombre : bouton Nuit ou passage dans le tunnel (défi Traversée) */
 [data-theme="dark"],
-body.tunnel-dark,
 body.theme-dark {
     --bg: #0b1120;
     --bg-pattern: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.12), transparent 45%),
@@ -415,7 +414,7 @@ body {
     opacity: 0.35;
 }
 
-/* Barre de contrôle visite virtuelle style Louvre */
+/* Contrôles de la caméra */
 .tour-hud {
     position: absolute;
     bottom: 0.75rem;
@@ -911,20 +910,6 @@ body {
 
 .cartel-decathlon-cta[hidden] {
     display: none;
-}
-
-.toast-container:empty {
-    display: none;
-}
-
-.toast-container {
-    position: fixed;
-    bottom: 1rem;
-    right: 1rem;
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
 }
 
 .site-footer {

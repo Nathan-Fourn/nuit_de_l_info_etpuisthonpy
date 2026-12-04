@@ -7,7 +7,7 @@ import {
   filterReviews,
 } from '../../public/assets/js/products/renderer.js';
 import { setDict } from '../../public/assets/js/i18n.js';
-import mock from '../../public/assets/mock/products.mock.json' with { type: 'json' };
+import mock from '../../public/assets/data/products.json' with { type: 'json' };
 
 setDict({});
 

@@ -1,4 +1,4 @@
-import { getLocalizedField, getTranslation } from "./i18n.js";
+import { localized, t } from "../i18n.js";
 
 export const SVG_WIDTH = 1200;
 export const SVG_HEIGHT = 700;
@@ -50,11 +50,11 @@ export function toPercentCoords(x, y, width = SVG_WIDTH, height = SVG_HEIGHT) {
     };
 }
 
-export function buildBreadcrumbTrail(historySlugs, rooms, lang) {
+export function buildBreadcrumbTrail(historySlugs, rooms) {
     const trail = Array.isArray(historySlugs) && historySlugs.length > 0 ? historySlugs : ["hall"];
     return trail.map((slug, index) => {
         const room = findRoomBySlug(rooms, slug);
-        const label = room ? getLocalizedField(room, "name", lang) : slug;
+        const label = room ? localized(room, "name") : slug;
         return {
             slug,
             label,
@@ -94,7 +94,7 @@ export function renderBreadcrumb(container, trail, onNavigate) {
     });
 }
 
-export function renderDoorsBar(container, room, lang, onNavigate) {
+export function renderDoorsBar(container, room, onNavigate) {
     if (!container) {
         return;
     }
@@ -106,14 +106,14 @@ export function renderDoorsBar(container, room, lang, onNavigate) {
 
     const label = document.createElement("span");
     label.className = "doors-bar-label";
-    label.textContent = getTranslation("doorsBarLabel", lang);
+    label.textContent = t("doorsBarLabel");
     container.appendChild(label);
 
     for (const door of doors) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "btn btn-secondary";
-        const doorText = getLocalizedField(door, "label", lang) || door.target;
+        const doorText = localized(door, "label") || door.target;
         btn.textContent = `🚪 ${doorText}`;
         btn.addEventListener("click", () => onNavigate(door.target));
         container.appendChild(btn);
@@ -134,7 +134,6 @@ export function renderMuseumBlueprint(
     items,
     visitedSet,
     currentSlug,
-    lang,
     onSelectRoom
 ) {
     if (!container) {
@@ -146,7 +145,7 @@ export function renderMuseumBlueprint(
         viewBox: "0 0 720 260",
         class: "map-blueprint-svg",
         role: "img",
-        "aria-label": getTranslation("mapTitle", lang)
+        "aria-label": t("mapTitle")
     });
 
     for (const [x1, y1, x2, y2] of MAP_CORRIDORS) {
@@ -194,7 +193,7 @@ export function renderMuseumBlueprint(
             "font-size": "14",
             "font-weight": "700"
         });
-        titleText.textContent = getLocalizedField(room, "name", lang);
+        titleText.textContent = localized(room, "name");
         group.appendChild(titleText);
 
         const statusText = createSvgElement("text", {
@@ -207,8 +206,8 @@ export function renderMuseumBlueprint(
             "font-weight": "700"
         });
         statusText.textContent = isCurrent
-            ? `📍 ${getTranslation("currentRoomBadge", lang)} · ${stats.visitedCount}/${stats.totalCount}`
-            : `${stats.visitedCount}/${stats.totalCount} ${getTranslation("itemsObservedShort", lang)}`;
+            ? `📍 ${t("currentRoomBadge")} · ${stats.visitedCount}/${stats.totalCount}`
+            : `${stats.visitedCount}/${stats.totalCount} ${t("itemsObservedShort")}`;
         group.appendChild(statusText);
 
         group.addEventListener("click", () => onSelectRoom(room.slug));
@@ -222,7 +221,6 @@ export function renderMuseumMap(
     container,
     rooms,
     currentSlug,
-    lang,
     onSelectRoom,
     items = [],
     visitedSet = new Set()
@@ -247,7 +245,7 @@ export function renderMuseumMap(
         if (isCurrent) {
             const badge = document.createElement("span");
             badge.className = "map-room-badge";
-            badge.textContent = `📍 ${getTranslation("currentRoomBadge", lang)}`;
+            badge.textContent = `📍 ${t("currentRoomBadge")}`;
             topRow.appendChild(badge);
         }
 
@@ -264,12 +262,12 @@ export function renderMuseumMap(
 
         const nameEl = document.createElement("span");
         nameEl.className = "map-room-name";
-        nameEl.textContent = getLocalizedField(room, "name", lang);
+        nameEl.textContent = localized(room, "name");
         tile.appendChild(nameEl);
 
         const descEl = document.createElement("span");
         descEl.className = "map-room-desc";
-        descEl.textContent = getLocalizedField(room, "description", lang);
+        descEl.textContent = localized(room, "description");
         tile.appendChild(descEl);
 
         tile.addEventListener("click", () => onSelectRoom(room.slug));

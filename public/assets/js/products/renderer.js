@@ -1,14 +1,11 @@
-import { API } from '../config.js';
-import { t, getLang } from '../i18n.js';
+import { DATA } from '../config.js';
+import { t, getLang, localized as L } from '../i18n.js';
 
 const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
   );
-
-const keyFallback = (k) => `${k}_fr`;
-const L = (obj, key) => obj?.[`${key}_${getLang()}`] ?? obj?.[keyFallback(key)] ?? '';
 
 export function suggestSize(footCm) {
   if (footCm < 23) return '35-38';
@@ -24,7 +21,6 @@ export function suggestFrame(heightCm) {
 }
 
 export function getAdaptedPitch(data, profile = 'intermediate') {
-  const lang = getLang();
   if (profile === 'beginner' && (data.beginner_fr || data.beginner_en)) {
     return L(data, 'beginner');
   }
@@ -186,21 +182,13 @@ export function speakProduct(p, profile = 'intermediate') {
   window.speechSynthesis.speak(utterance);
 }
 
-async function fetchProductWithFallback(id) {
-  try {
-    const apiRes = await fetch(`api/products.php?id=${encodeURIComponent(id)}`);
-    if (apiRes.ok) {
-      return await apiRes.json();
-    }
-  } catch {
-    // Repli propre sur le mock si PHP/MariaDB n'est pas configuré en local
-  }
-  const mockRes = await fetch(API.product(id));
-  return mockRes.json();
+async function fetchProducts() {
+  const res = await fetch(DATA.products);
+  return res.json();
 }
 
 export async function mountProduct(id, root, state = { profile: 'intermediate', cleanMode: false, reviewTag: 'all' }) {
-  const data = await fetchProductWithFallback(id);
+  const data = await fetchProducts();
   const p = Array.isArray(data) ? data.find((x) => x.id === id || x.slug === id) ?? data[0] : data;
 
   const draw = () => {

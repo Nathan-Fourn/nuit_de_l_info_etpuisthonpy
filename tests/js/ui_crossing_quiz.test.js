@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { API } from '../../public/assets/js/config.js';
+import { DATA } from '../../public/assets/js/config.js';
 import { loadLang, getLang, onLangChange, applyDom, setDict } from '../../public/assets/js/i18n.js';
 import { toast } from '../../public/assets/js/ui/toast.js';
 import { initNetwork } from '../../public/assets/js/network.js';
@@ -10,8 +10,8 @@ import { openQuiz, score } from '../../public/assets/js/quiz/quiz.js';
 import { mountProduct, suggestSize, suggestFrame } from '../../public/assets/js/products/renderer.js';
 import fr from '../../public/assets/i18n/fr.json' with { type: 'json' };
 import en from '../../public/assets/i18n/en.json' with { type: 'json' };
-import quizMock from '../../public/assets/mock/quiz.mock.json' with { type: 'json' };
-import productsMock from '../../public/assets/mock/products.mock.json' with { type: 'json' };
+import quizMock from '../../public/assets/data/quiz.json' with { type: 'json' };
+import productsMock from '../../public/assets/data/products.json' with { type: 'json' };
 
 describe('UI, Crossing, Quiz et Produits (jsdom)', () => {
   beforeEach(() => {
@@ -36,9 +36,9 @@ describe('UI, Crossing, Quiz et Produits (jsdom)', () => {
     vi.restoreAllMocks();
   });
 
-  it('gère les URLs API et loadLang / onLangChange / applyDom', async () => {
-    expect(API.quiz('fr')).toBe('/assets/mock/quiz.mock.json');
-    expect(API.product('socks')).toBe('/assets/mock/products.mock.json');
+  it('gère les chemins de données et loadLang / onLangChange / applyDom', async () => {
+    expect(DATA.quiz).toBe('assets/data/quiz.json');
+    expect(DATA.products).toBe('assets/data/products.json');
 
     const cb = vi.fn();
     onLangChange(cb);

@@ -1,7 +1,7 @@
-// Passer USE_MOCK à false quand l'API est prête
-export const USE_MOCK = true;
-
-export const API = {
-  quiz: (lang) => (USE_MOCK ? '/assets/mock/quiz.mock.json' : `/api/quiz.php?lang=${lang}`),
-  product: (id) => (USE_MOCK ? '/assets/mock/products.mock.json' : `/api/products.php?id=${id}`),
+// Toutes les données du site sont des fichiers JSON statiques (aucun serveur requis).
+// Chemins relatifs : le site marche aussi s'il est hébergé dans un sous-dossier.
+export const DATA = {
+  museum: 'assets/data/museum.json',
+  products: 'assets/data/products.json',
+  quiz: 'assets/data/quiz.json',
 };

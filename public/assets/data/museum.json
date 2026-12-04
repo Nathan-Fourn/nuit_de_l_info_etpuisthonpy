@@ -4,8 +4,8 @@
       "slug": "hall",
       "name_fr": "Hall d'accueil",
       "name_en": "Main Hall",
-      "description_fr": "Bienvenue au Musée des Réussites de l'Humanité (2006–2046). Naviguez dans la galerie 3D, zoomez sur les œuvres ou passez vers nos trois ailes.",
-      "description_en": "Welcome to the Museum of Human Achievements (2006–2046). Explore the 3D gallery, zoom into exhibits, or step into our three themed wings.",
+      "description_fr": "Bienvenue au Musée des Réussites de l'Humanité (2006–2046). Parcourez les salles, zoomez sur les œuvres ou passez vers nos trois ailes.",
+      "description_en": "Welcome to the Museum of Human Achievements (2006–2046). Walk through the rooms, zoom into exhibits, or step into our three themed wings.",
       "svg": "assets/rooms/hall.svg",
       "doors": [
         {
